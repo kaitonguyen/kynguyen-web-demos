@@ -1,0 +1,377 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>White-Label Web and Landing Page Sprints — Ky Nguyen</title>
+  <meta name="description" content="Async white-label web builds, WordPress and static landing page sprints for digital marketing agencies. 48 to 72 hour staging delivery, fixed scope, Wise or PayPal.">
+  <style>
+    :root {
+      --bg: #f8faf8;
+      --surface: #ffffff;
+      --surface-alt: #e9efeb;
+      --ink: #162d28;
+      --muted: #4b635c;
+      --line: #d4ddd7;
+      --accent: #ed6a3a;
+      --accent-dark: #d25527;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: "Segoe UI", system-ui, -apple-system, Roboto, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--ink);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+    a { color: inherit; text-decoration: none; }
+    .wrap {
+      width: min(100% - 36px, 1140px);
+      margin-inline: auto;
+    }
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: rgba(248, 250, 248, 0.94);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--line);
+    }
+    .nav {
+      height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-weight: 800;
+      font-size: 1.02rem;
+      letter-spacing: -0.02em;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+    .brand-dot {
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--accent);
+      display: inline-block;
+    }
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 24px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .nav-links a:hover { color: var(--accent-dark); }
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-height: 46px;
+      padding: 0 22px;
+      font-weight: 700;
+      font-size: 0.9rem;
+      border: 1px solid var(--ink);
+      background: var(--ink);
+      color: #ffffff;
+      cursor: pointer;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+    .btn:hover { background: #23473f; transform: translateY(-1px); }
+    .btn-outline { background: transparent; color: var(--ink); }
+    .btn-outline:hover { background: var(--surface-alt); }
+    .btn-accent { background: var(--accent); border-color: var(--accent); color: #ffffff; }
+    .btn-accent:hover { background: var(--accent-dark); border-color: var(--accent-dark); }
+
+    .hero {
+      padding: 68px 0 56px;
+      border-bottom: 1px solid var(--line);
+    }
+    .hero-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.35fr) minmax(280px, 0.65fr);
+      gap: 48px;
+      align-items: end;
+    }
+    .hero h1 {
+      font-size: clamp(2.1rem, 5vw, 3.6rem);
+      line-height: 1.1;
+      letter-spacing: -0.03em;
+      font-weight: 800;
+      margin-bottom: 20px;
+    }
+    .hero-lead {
+      font-size: 1.08rem;
+      color: var(--muted);
+      max-width: 600px;
+      margin-bottom: 28px;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
+    .hero-aside {
+      border-top: 2px solid var(--ink);
+      padding-top: 16px;
+      font-size: 0.92rem;
+      color: var(--muted);
+    }
+    .hero-aside strong {
+      display: block;
+      color: var(--ink);
+      font-size: 1rem;
+      margin-bottom: 6px;
+    }
+
+    section {
+      padding: 64px 0;
+      border-bottom: 1px solid var(--line);
+    }
+    .section-head {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: end;
+      margin-bottom: 36px;
+    }
+    .section-head h2 {
+      font-size: clamp(1.6rem, 3.2vw, 2.4rem);
+      line-height: 1.16;
+      letter-spacing: -0.025em;
+    }
+    .section-head p { color: var(--muted); font-size: 0.98rem; }
+
+    .sprint-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      border-top: 1px solid var(--line);
+      border-left: 1px solid var(--line);
+      background: var(--surface);
+    }
+    .sprint-card {
+      padding: 28px;
+      border-right: 1px solid var(--line);
+      border-bottom: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 18px;
+    }
+    .sprint-price {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--accent-dark);
+      margin-bottom: 8px;
+    }
+    .sprint-card h3 { font-size: 1.2rem; margin-bottom: 10px; letter-spacing: -0.015em; }
+    .sprint-card p { color: var(--muted); font-size: 0.94rem; margin-bottom: 12px; }
+    .sprint-list {
+      list-style: none;
+      display: grid;
+      gap: 6px;
+      font-size: 0.9rem;
+      color: var(--ink);
+    }
+
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 20px;
+    }
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .proof-card:hover { border-color: var(--ink); }
+    .proof-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
+    .proof-card p { font-size: 0.92rem; color: var(--muted); }
+    .proof-link {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      border-bottom: 1px solid currentColor;
+      align-self: flex-start;
+    }
+
+    .terms { background: var(--surface-alt); }
+    .terms-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .term-box {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      padding: 24px;
+    }
+    .term-box h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .term-box p { font-size: 0.92rem; color: var(--muted); }
+
+    footer {
+      padding: 36px 0;
+      font-size: 0.88rem;
+      color: var(--muted);
+    }
+    .footer-grid {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    @media (max-width: 860px) {
+      .hero-grid, .section-head { grid-template-columns: 1fr; }
+      .sprint-grid, .proof-grid, .terms-grid { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top">KY NGUYEN PARTNER <span class="brand-dot"></span></a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#sprints">Sprints</a>
+        <a href="#proof">Live work</a>
+        <a href="#terms">Workflow</a>
+      </nav>
+      <a class="btn" href="mailto:ky.nguyen.0110@gmail.com?subject=White-Label%20Sprint%20Inquiry">Send a brief</a>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap hero-grid">
+        <div>
+          <h1>White-label web and landing page sprints in 48 to 72 hours.</h1>
+          <p class="hero-lead">Silent, async overflow execution for SEO, PPC, and boutique digital agencies. You own the client relationship; I ship clean, fast, mobile-ready pages ready for ad traffic or handover.</p>
+          <div class="hero-actions">
+            <a class="btn btn-accent" href="mailto:ky.nguyen.0110@gmail.com?subject=White-Label%20Overflow%20Brief">Email a project brief</a>
+            <a class="btn btn-outline" href="#sprints">View fixed-price sprints</a>
+          </div>
+        </div>
+        <aside class="hero-aside">
+          <strong>Built for busy Q4 agency deadlines</strong>
+          100% async written communication via email or Slack. No discovery calls, no hourly padding, and staging links delivered within 48 to 72 hours.
+        </aside>
+      </div>
+    </section>
+
+    <section id="sprints">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Fixed-scope sprints for agency overflow</h2>
+          <p>Simple pricing so your account managers can quote clients immediately with healthy agency margin.</p>
+        </div>
+        <div class="sprint-grid">
+          <article class="sprint-card">
+            <div>
+              <div class="sprint-price">$500 USD</div>
+              <h3>Conversion Landing Page Sprint</h3>
+              <p>One high-speed, mobile-first landing page built for Google Ads or Meta Ads traffic.</p>
+              <ul class="sprint-list">
+                <li>Responsive HTML/CSS/JS or WordPress</li>
+                <li>Lead form, tracking hooks, and speed pass</li>
+                <li>48-hour first staging link</li>
+              </ul>
+            </div>
+          </article>
+          <article class="sprint-card">
+            <div>
+              <div class="sprint-price">$1,000 USD</div>
+              <h3>5-Page Business Site Rebuild</h3>
+              <p>Clean, modern corporate or service website rebuild with zero agency branding.</p>
+              <ul class="sprint-list">
+                <li>Home, Services, About, Case/Work, Contact</li>
+                <li>Mobile QA, clean typography, SSL-ready</li>
+                <li>72-hour staging delivery + 1 revision round</li>
+              </ul>
+            </div>
+          </article>
+          <article class="sprint-card">
+            <div>
+              <div class="sprint-price">$1,800 USD</div>
+              <h3>Custom Multi-Page + Automation Sprint</h3>
+              <p>Full business site plus custom interactive calculators, lead routing, or CRM webhook integration.</p>
+              <ul class="sprint-list">
+                <li>Up to 10 structured pages</li>
+                <li>Custom JS tools or API/webhook forms</li>
+                <li>5-day delivery under strict NDA</li>
+              </ul>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Live production examples</h2>
+          <p>Inspect real deployed websites and recent interactive builds directly in your browser.</p>
+        </div>
+        <div class="proof-grid">
+          <a class="proof-card" href="https://antoansaigon.com/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3>An Toan Sai Gon</h3>
+              <p>Full-stack WordPress business site for workplace safety training, inspection, and environmental monitoring.</p>
+            </div>
+            <span class="proof-link">Visit live site</span>
+          </a>
+          <a class="proof-card" href="https://still-vn.com/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3>STILL Vietnam</h3>
+              <p>Full-stack B2B equipment and warehouse solutions website with structured product presentation.</p>
+            </div>
+            <span class="proof-link">Visit live site</span>
+          </a>
+          <a class="proof-card" href="https://kynguyen.io.vn/en/" target="_blank" rel="noopener noreferrer">
+            <div>
+              <h3>Ky Nguyen Portfolio</h3>
+              <p>Bilingual editorial service site demonstrating typography, responsive layout, and clean front-end craft.</p>
+            </div>
+            <span class="proof-link">Visit live site</span>
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <section class="terms" id="terms">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>How we work together</h2>
+          <p>Zero friction for your team, clear terms from day one.</p>
+        </div>
+        <div class="terms-grid">
+          <div class="term-box">
+            <h3>1. Written brief</h3>
+            <p>Email your client URL, Figma/copy doc, or goal to ky.nguyen.0110@gmail.com. I confirm fixed scope and timeline within 4 hours.</p>
+          </div>
+          <div class="term-box">
+            <h3>2. 50% deposit, fast staging</h3>
+            <p>50% deposit via Wise or PayPal Invoice starts the sprint. You receive a live white-label staging link in 48 to 72 hours.</p>
+          </div>
+          <div class="term-box">
+            <h3>3. Final approval and handover</h3>
+            <p>One consolidated written revision round, 50% balance on approval, and clean code/repo/WordPress handover under NDA.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>Ky Nguyen — White-label web and front-end sprints.</div>
+      <div><a href="mailto:ky.nguyen.0110@gmail.com">ky.nguyen.0110@gmail.com</a></div>
+    </div>
+  </footer>
+</body>
+</html>
