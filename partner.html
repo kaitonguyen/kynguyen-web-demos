@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>White-Label Web and Landing Page Sprints — Ky Nguyen</title>
-  <meta name="description" content="Async white-label web builds, WordPress and static landing page sprints for digital marketing agencies. 48 to 72 hour staging delivery, fixed scope, Wise or PayPal.">
+  <title>White-Label Web and Landing Page Partner — Ky Nguyen</title>
+  <meta name="description" content="Silent, async white-label web development for SEO, PPC, and boutique digital agencies. GMT+7 overlap with Australia, strict NDA, full code ownership, and 48 to 72 hour staging delivery.">
   <style>
     :root {
       --bg: #f8faf8;
@@ -26,6 +26,7 @@
       -webkit-font-smoothing: antialiased;
     }
     a { color: inherit; text-decoration: none; }
+    img { display: block; width: 100%; height: auto; }
     .wrap {
       width: min(100% - 36px, 1140px);
       margin-inline: auto;
@@ -108,7 +109,7 @@
     .hero-lead {
       font-size: 1.08rem;
       color: var(--muted);
-      max-width: 600px;
+      max-width: 610px;
       margin-bottom: 28px;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; }
@@ -143,6 +144,68 @@
     }
     .section-head p { color: var(--muted); font-size: 0.98rem; }
 
+    .proof-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 24px;
+    }
+    .proof-card {
+      background: var(--surface);
+      border: 1px solid var(--line);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+      transition: border-color 0.15s ease;
+    }
+    .proof-card:hover { border-color: var(--ink); }
+    .proof-card.featured {
+      grid-column: 1 / -1;
+      display: grid;
+      grid-template-columns: 1.25fr 0.75fr;
+    }
+    .proof-shot {
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--line);
+      aspect-ratio: 16 / 10;
+      overflow: hidden;
+    }
+    .proof-card.featured .proof-shot {
+      border-bottom: none;
+      border-right: 1px solid var(--line);
+      aspect-ratio: auto;
+      min-height: 280px;
+    }
+    .proof-shot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: top center;
+    }
+    .proof-body {
+      padding: 24px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .proof-body h3 { font-size: 1.18rem; margin-bottom: 8px; }
+    .proof-body p { font-size: 0.93rem; color: var(--muted); margin-bottom: 10px; }
+    .proof-meta {
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--ink);
+      border-top: 1px solid var(--line);
+      padding-top: 10px;
+    }
+    .proof-link {
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      border-bottom: 1px solid currentColor;
+      align-self: flex-start;
+    }
+
     .sprint-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -160,7 +223,7 @@
       gap: 18px;
     }
     .sprint-price {
-      font-size: 1.5rem;
+      font-size: 1.45rem;
       font-weight: 800;
       color: var(--accent-dark);
       margin-bottom: 8px;
@@ -175,43 +238,18 @@
       color: var(--ink);
     }
 
-    .proof-grid {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 20px;
-    }
-    .proof-card {
-      background: var(--surface);
-      border: 1px solid var(--line);
-      padding: 24px;
-      display: flex;
-      flex-direction: column;
-      justify-content: space-between;
-      gap: 16px;
-    }
-    .proof-card:hover { border-color: var(--ink); }
-    .proof-card h3 { font-size: 1.12rem; margin-bottom: 6px; }
-    .proof-card p { font-size: 0.92rem; color: var(--muted); }
-    .proof-link {
-      font-size: 0.88rem;
-      font-weight: 700;
-      color: var(--accent-dark);
-      border-bottom: 1px solid currentColor;
-      align-self: flex-start;
-    }
-
     .terms { background: var(--surface-alt); }
     .terms-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 24px;
+      gap: 20px;
     }
     .term-box {
       background: var(--surface);
       border: 1px solid var(--line);
       padding: 24px;
     }
-    .term-box h3 { font-size: 1.08rem; margin-bottom: 8px; }
+    .term-box h3 { font-size: 1.06rem; margin-bottom: 8px; }
     .term-box p { font-size: 0.92rem; color: var(--muted); }
 
     footer {
@@ -227,8 +265,9 @@
     }
 
     @media (max-width: 860px) {
-      .hero-grid, .section-head { grid-template-columns: 1fr; }
-      .sprint-grid, .proof-grid, .terms-grid { grid-template-columns: 1fr; }
+      .hero-grid, .section-head, .proof-card.featured { grid-template-columns: 1fr; }
+      .proof-card.featured .proof-shot { border-right: none; border-bottom: 1px solid var(--line); aspect-ratio: 16 / 10; min-height: 0; }
+      .proof-grid, .sprint-grid, .terms-grid { grid-template-columns: 1fr; }
       .nav-links { display: none; }
     }
   </style>
@@ -238,11 +277,11 @@
     <div class="wrap nav">
       <a class="brand" href="#top">KY NGUYEN PARTNER <span class="brand-dot"></span></a>
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="#sprints">Sprints</a>
         <a href="#proof">Live work</a>
-        <a href="#terms">Workflow</a>
+        <a href="#sprints">Sprints</a>
+        <a href="#governance">NDA and terms</a>
       </nav>
-      <a class="btn" href="mailto:ky.nguyen.0110@gmail.com?subject=White-Label%20Sprint%20Inquiry">Send a brief</a>
+      <a class="btn" href="mailto:ky.nguyen.0110@gmail.com?subject=White-Label%20Pilot%20Inquiry">Start a pilot</a>
     </div>
   </header>
 
@@ -250,46 +289,126 @@
     <section class="hero">
       <div class="wrap hero-grid">
         <div>
-          <h1>White-label web and landing page sprints in 48 to 72 hours.</h1>
-          <p class="hero-lead">Silent, async overflow execution for SEO, PPC, and boutique digital agencies. You own the client relationship; I ship clean, fast, mobile-ready pages ready for ad traffic or handover.</p>
+          <h1>Silent white-label web delivery for SEO and PPC agencies.</h1>
+          <p class="hero-lead">Protect your agency margins and hit client deadlines without adding full-time headcount. Async builds for pre-holiday overflow and Q1 2027 retainers, delivered in 48 to 72 hours.</p>
           <div class="hero-actions">
-            <a class="btn btn-accent" href="mailto:ky.nguyen.0110@gmail.com?subject=White-Label%20Overflow%20Brief">Email a project brief</a>
-            <a class="btn btn-outline" href="#sprints">View fixed-price sprints</a>
+            <a class="btn btn-accent" href="mailto:ky.nguyen.0110@gmail.com?subject=White-Label%20Pilot%20Brief">Discuss a pilot project</a>
+            <a class="btn btn-outline" href="#proof">Inspect live work</a>
           </div>
         </div>
         <aside class="hero-aside">
-          <strong>Built for busy Q4 agency deadlines</strong>
-          100% async written communication via email or Slack. No discovery calls, no hourly padding, and staging links delivered within 48 to 72 hours.
+          <strong>Working hours: GMT+7 (Ho Chi Minh City)</strong>
+          5+ hours of daily overlap with Australian business hours (Sydney, Melbourne, Brisbane AEST/AEDT), plus overnight async turnaround for UK and US teams. Written communication via email or Slack.
         </aside>
+      </div>
+    </section>
+
+    <section id="proof">
+      <div class="wrap">
+        <div class="section-head">
+          <h2>Live work and conversion demos</h2>
+          <p>Screenshots and measured response notes from live English, Australian-vertical, and production client sites.</p>
+        </div>
+        <div class="proof-grid">
+          <a class="proof-card featured" href="https://kynguyen.io.vn/en/" target="_blank" rel="noopener noreferrer">
+            <div class="proof-shot">
+              <img src="./assets/kynguyen-en.jpg" alt="Screenshot of kynguyen.io.vn/en/ English portfolio" loading="eager">
+            </div>
+            <div class="proof-body">
+              <div>
+                <h3>Ky Nguyen English Service Portfolio</h3>
+                <p>Primary English showcase built for international agency partners and business clients. Demonstrates editorial typography, responsive layout, and conversion-focused structure.</p>
+                <div class="proof-meta">Type: Static editorial service site | Scope: Bilingual (EN and VI) | Measured headless load: 2.06s</div>
+              </div>
+              <span class="proof-link">Visit kynguyen.io.vn/en</span>
+            </div>
+          </a>
+
+          <a class="proof-card" href="./demo-dental-au.html" target="_blank" rel="noopener noreferrer">
+            <div class="proof-shot">
+              <img src="./assets/demo-dental-au.jpg" alt="Screenshot of Harbourview Dental and Implants Sydney landing page demo" loading="lazy">
+            </div>
+            <div class="proof-body">
+              <div>
+                <h3>Harbourview Dental Sydney (PPC Demo)</h3>
+                <p>High-ticket Australian clinic landing page demo built for Google Ads traffic with a 2-step treatment estimator and mobile-first booking flow.</p>
+                <div class="proof-meta">Type: Single-page conversion funnel | Scope: 1 self-contained page | Zero external dependencies</div>
+              </div>
+              <span class="proof-link">Inspect live demo</span>
+            </div>
+          </a>
+
+          <a class="proof-card" href="https://antoansaigon.com/" target="_blank" rel="noopener noreferrer">
+            <div class="proof-shot">
+              <img src="./assets/antoansaigon.jpg" alt="Screenshot of An Toan Sai Gon WordPress site" loading="lazy">
+            </div>
+            <div class="proof-body">
+              <div>
+                <h3>An Toan Sai Gon</h3>
+                <p>Full-stack WordPress business site for workplace safety training, inspection, and environmental monitoring services.</p>
+                <div class="proof-meta">Type: Corporate WordPress build | Scope: Multi-page service catalog | Measured headless load: 2.46s</div>
+              </div>
+              <span class="proof-link">Visit antoansaigon.com</span>
+            </div>
+          </a>
+
+          <a class="proof-card" href="https://still-vn.com/" target="_blank" rel="noopener noreferrer">
+            <div class="proof-shot">
+              <img src="./assets/still-vn.jpg" alt="Screenshot of STILL Vietnam B2B equipment site" loading="lazy">
+            </div>
+            <div class="proof-body">
+              <div>
+                <h3>STILL Vietnam</h3>
+                <p>Full-stack B2B industrial and warehouse equipment site with structured product pages and inquiry routing.</p>
+                <div class="proof-meta">Type: B2B product catalog | Scope: Multi-page WordPress | Measured headless load: 2.32s</div>
+              </div>
+              <span class="proof-link">Visit still-vn.com</span>
+            </div>
+          </a>
+
+          <a class="proof-card" href="https://nguyenhieuky.com/san-pham/" target="_blank" rel="noopener noreferrer">
+            <div class="proof-shot">
+              <img src="./assets/nguyenhieuky-sanpham.jpg" alt="Screenshot of nguyenhieuky.com/san-pham/ catalog" loading="lazy">
+            </div>
+            <div class="proof-body">
+              <div>
+                <h3>Website, Plugin and App Catalog</h3>
+                <p>Archive of shipped client websites, custom WordPress plugins, and web utility applications.</p>
+                <div class="proof-meta">Type: Multi-project showcase | Scope: Web, WordPress plugins, apps | Measured headless load: 1.43s</div>
+              </div>
+              <span class="proof-link">View catalog</span>
+            </div>
+          </a>
+        </div>
       </div>
     </section>
 
     <section id="sprints">
       <div class="wrap">
         <div class="section-head">
-          <h2>Fixed-scope sprints for agency overflow</h2>
-          <p>Simple pricing so your account managers can quote clients immediately with healthy agency margin.</p>
+          <h2>Fixed-scope sprints and pilot options</h2>
+          <p>Predictable wholesale pricing so your account managers protect agency margin. Lower-friction pilot terms available for first projects.</p>
         </div>
         <div class="sprint-grid">
           <article class="sprint-card">
             <div>
-              <div class="sprint-price">$500 USD</div>
+              <div class="sprint-price">From $500 USD</div>
               <h3>Conversion Landing Page Sprint</h3>
               <p>One high-speed, mobile-first landing page built for Google Ads or Meta Ads traffic.</p>
               <ul class="sprint-list">
                 <li>Responsive HTML/CSS/JS or WordPress</li>
-                <li>Lead form, tracking hooks, and speed pass</li>
+                <li>Lead form, tracking hooks, speed QA</li>
                 <li>48-hour first staging link</li>
               </ul>
             </div>
           </article>
           <article class="sprint-card">
             <div>
-              <div class="sprint-price">$1,000 USD</div>
+              <div class="sprint-price">From $1,000 USD</div>
               <h3>5-Page Business Site Rebuild</h3>
-              <p>Clean, modern corporate or service website rebuild with zero agency branding.</p>
+              <p>Clean, modern corporate or service website rebuild with zero partner branding.</p>
               <ul class="sprint-list">
-                <li>Home, Services, About, Case/Work, Contact</li>
+                <li>Home, Services, About, Work, Contact</li>
                 <li>Mobile QA, clean typography, SSL-ready</li>
                 <li>72-hour staging delivery + 1 revision round</li>
               </ul>
@@ -297,8 +416,8 @@
           </article>
           <article class="sprint-card">
             <div>
-              <div class="sprint-price">$1,800 USD</div>
-              <h3>Custom Multi-Page + Automation Sprint</h3>
+              <div class="sprint-price">From $1,800 USD</div>
+              <h3>Custom Multi-Page + Integration</h3>
               <p>Full business site plus custom interactive calculators, lead routing, or CRM webhook integration.</p>
               <ul class="sprint-list">
                 <li>Up to 10 structured pages</li>
@@ -311,63 +430,36 @@
       </div>
     </section>
 
-    <section id="proof">
+    <section class="terms" id="governance">
       <div class="wrap">
         <div class="section-head">
-          <h2>Live production examples</h2>
-          <p>Inspect real deployed websites and recent interactive builds directly in your browser.</p>
-        </div>
-        <div class="proof-grid">
-          <a class="proof-card" href="https://antoansaigon.com/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <h3>An Toan Sai Gon</h3>
-              <p>Full-stack WordPress business site for workplace safety training, inspection, and environmental monitoring.</p>
-            </div>
-            <span class="proof-link">Visit live site</span>
-          </a>
-          <a class="proof-card" href="https://still-vn.com/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <h3>STILL Vietnam</h3>
-              <p>Full-stack B2B equipment and warehouse solutions website with structured product presentation.</p>
-            </div>
-            <span class="proof-link">Visit live site</span>
-          </a>
-          <a class="proof-card" href="https://kynguyen.io.vn/en/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <h3>Ky Nguyen Portfolio</h3>
-              <p>Bilingual editorial service site demonstrating typography, responsive layout, and clean front-end craft.</p>
-            </div>
-            <span class="proof-link">Visit live site</span>
-          </a>
-          <a class="proof-card" href="https://nguyenhieuky.com/san-pham/" target="_blank" rel="noopener noreferrer">
-            <div>
-              <h3>Website, Plugin and App Catalog</h3>
-              <p>Full showcase of shipped websites, custom WordPress plugins, and web applications.</p>
-            </div>
-            <span class="proof-link">View catalog</span>
-          </a>
-        </div>
-      </div>
-    </section>
-
-    <section class="terms" id="terms">
-      <div class="wrap">
-        <div class="section-head">
-          <h2>How we work together</h2>
-          <p>Zero friction for your team, clear terms from day one.</p>
+          <h2>Partner governance, NDA, and handoff</h2>
+          <p>Clear rules designed to keep your client relationships safe and your delivery schedule predictable.</p>
         </div>
         <div class="terms-grid">
           <div class="term-box">
-            <h3>1. Written brief</h3>
-            <p>Email your client URL, Figma/copy doc, or goal to ky.nguyen.0110@gmail.com. I confirm fixed scope and timeline within 4 hours.</p>
+            <h3>Strict NDA and white-label</h3>
+            <p>All briefs, Figma files, and staging links carry zero personal or partner branding. Client work is never shared in public portfolios without explicit written permission.</p>
           </div>
           <div class="term-box">
-            <h3>2. 50% deposit, fast staging</h3>
-            <p>50% deposit via Wise or PayPal Invoice starts the sprint. You receive a live white-label staging link in 48 to 72 hours.</p>
+            <h3>100% IP and code ownership</h3>
+            <p>Upon final payment, full source code, custom themes, plugins, and Git repositories transfer 100% to your agency with no recurring licensing locks.</p>
           </div>
           <div class="term-box">
-            <h3>3. Final approval and handover</h3>
-            <p>One consolidated written revision round, 50% balance on approval, and clean code/repo/WordPress handover under NDA.</p>
+            <h3>Revision handling</h3>
+            <p>Each sprint includes one consolidated written revision round after staging review. Out-of-scope additions are quoted upfront before any extra work begins.</p>
+          </div>
+          <div class="term-box">
+            <h3>Low-friction first pilot</h3>
+            <p>For a first test project, start with a smaller 25% to 30% kickoff deposit or split into small staging milestones via Wise or PayPal Invoice.</p>
+          </div>
+          <div class="term-box">
+            <h3>GMT+7 timezone overlap</h3>
+            <p>Based in Ho Chi Minh City (GMT+7), providing 5+ hours of same-day overlap with Australian agencies and overnight async turnaround for UK and US teams.</p>
+          </div>
+          <div class="term-box">
+            <h3>Pre-holiday and Q1 capacity</h3>
+            <p>Available for immediate December overflow sprints as well as scheduled Q1 2027 client launches when your internal team is booked out.</p>
           </div>
         </div>
       </div>
@@ -376,7 +468,7 @@
 
   <footer>
     <div class="wrap footer-grid">
-      <div>Ky Nguyen — White-label web and front-end sprints.</div>
+      <div>Ky Nguyen — White-label web and landing page partner (GMT+7).</div>
       <div><a href="mailto:ky.nguyen.0110@gmail.com">ky.nguyen.0110@gmail.com</a></div>
     </div>
   </footer>
