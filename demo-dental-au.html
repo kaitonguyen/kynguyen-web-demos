@@ -5,28 +5,36 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Harbourview Dental and Implants, Sydney CBD cosmetic and implant dentistry demo</title>
   <meta name="description" content="Conversion-focused agency demo landing page for Harbourview Dental and Implants in Sydney CBD. Transparent AUD treatment pricing, interactive two-step estimator, and same-week clinical assessments.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <style>
     :root {
-      --bg: #f6f8f7;
+      --bg: #f5f9ff;
       --surface: #ffffff;
-      --surface-muted: #ebf0ef;
-      --surface-tint: #edf5f4;
-      --primary: #0f292e;
-      --primary-hover: #183d44;
-      --accent: #146b68;
-      --accent-hover: #0e5250;
-      --amber: #996515;
-      --amber-soft: #f6efe3;
-      --text: #0f292e;
-      --text-secondary: #395054;
-      --text-muted: #4f666a;
-      --border: #d2dcdd;
-      --border-strong: #a8babc;
-      --error: #9f2929;
-      --error-bg: #fdf2f2;
-      --radius: 4px;
-      --header-h: 72px;
-      --font-sans: "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --surface-soft: #eef5ff;
+      --surface-sky: #e4f0ff;
+      --navy: #0a2540;
+      --navy-hover: #133658;
+      --blue: #0066dc;
+      --blue-hover: #0052b3;
+      --sky: #1e96f5;
+      --sky-light: #52b8ff;
+      --text: #0a2540;
+      --text-secondary: #425a72;
+      --text-muted: #5a728a;
+      --border: #d8e6f8;
+      --border-strong: #b4cef0;
+      --error: #c53030;
+      --error-bg: #fff5f5;
+      --radius-card: 20px;
+      --radius-inner: 14px;
+      --radius-pill: 999px;
+      --header-h: 76px;
+      --font-sans: "Plus Jakarta Sans", "Segoe UI", -apple-system, BlinkMacSystemFont, "Helvetica Neue", Arial, sans-serif;
+      --shadow-card: 0 14px 36px -8px rgba(0, 74, 158, 0.08), 0 4px 12px -2px rgba(0, 74, 158, 0.04);
+      --shadow-float: 0 18px 42px -6px rgba(0, 56, 128, 0.16);
+      --shadow-blue: 0 24px 60px -12px rgba(0, 78, 172, 0.28);
     }
 
     *,
@@ -39,7 +47,7 @@
 
     html {
       scroll-behavior: smooth;
-      scroll-padding-top: 88px;
+      scroll-padding-top: 92px;
       background: var(--bg);
     }
 
@@ -59,6 +67,12 @@
       text-decoration: none;
     }
 
+    img {
+      display: block;
+      max-width: 100%;
+      height: auto;
+    }
+
     button,
     input,
     select,
@@ -69,20 +83,20 @@
     }
 
     :focus-visible {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
 
     .skip-link {
       position: absolute;
       left: -9999px;
-      top: 8px;
-      background: var(--primary);
+      top: 10px;
+      background: var(--navy);
       color: #ffffff;
-      padding: 10px 16px;
-      border-radius: var(--radius);
+      padding: 10px 18px;
+      border-radius: var(--radius-pill);
       z-index: 100;
-      font-weight: 600;
+      font-weight: 700;
     }
 
     .skip-link:focus {
@@ -90,17 +104,21 @@
     }
 
     .wrap {
-      width: min(100% - 40px, 1200px);
+      width: min(100% - 40px, 1240px);
       margin-inline: auto;
     }
 
-    /* Sticky Header */
+    .accent-blue {
+      color: var(--blue);
+    }
+
+    /* Sticky White Header (CareWell Style) */
     .site-header {
       position: sticky;
       top: 0;
       z-index: 50;
-      background: rgba(246, 248, 247, 0.95);
-      backdrop-filter: blur(8px);
+      background: rgba(255, 255, 255, 0.94);
+      backdrop-filter: blur(12px);
       border-bottom: 1px solid var(--border);
     }
 
@@ -116,54 +134,71 @@
       display: inline-flex;
       align-items: center;
       gap: 12px;
-      font-weight: 700;
-      font-size: 1rem;
-      letter-spacing: -0.02em;
-      color: var(--primary);
+      color: var(--navy);
       white-space: nowrap;
       flex-shrink: 0;
     }
 
     .brand-mark {
-      width: 30px;
-      height: 30px;
+      width: 40px;
+      height: 40px;
       display: grid;
       place-items: center;
-      border: 1px solid var(--primary);
-      border-radius: var(--radius);
-      background: var(--surface);
+      border-radius: 12px;
+      background: linear-gradient(135deg, #2ca3ff 0%, #0066dc 100%);
+      color: #ffffff;
+      box-shadow: 0 6px 16px rgba(0, 102, 220, 0.25);
       flex-shrink: 0;
+    }
+
+    .brand-text {
+      display: flex;
+      flex-direction: column;
+      line-height: 1.15;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1.0625rem;
+      letter-spacing: -0.02em;
+      color: var(--navy);
+    }
+
+    .brand-sub {
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: var(--text-muted);
     }
 
     .nav-desktop {
       display: flex;
       align-items: center;
-      gap: 28px;
+      gap: 32px;
     }
 
     .nav-links {
       display: flex;
       align-items: center;
-      gap: 24px;
+      gap: 28px;
       list-style: none;
     }
 
     .nav-links a {
       font-size: 0.9375rem;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-secondary);
       white-space: nowrap;
-      transition: color 0.15s ease;
+      transition: color 0.18s ease;
     }
 
     .nav-links a:hover {
-      color: var(--primary);
+      color: var(--blue);
     }
 
     .nav-actions {
       display: flex;
       align-items: center;
-      gap: 10px;
+      gap: 12px;
       flex-shrink: 0;
     }
 
@@ -171,12 +206,12 @@
       display: none;
       align-items: center;
       justify-content: center;
-      width: 42px;
-      height: 42px;
+      width: 44px;
+      height: 44px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      border-radius: 12px;
       background: var(--surface);
-      color: var(--primary);
+      color: var(--navy);
       cursor: pointer;
     }
 
@@ -184,7 +219,8 @@
       display: none;
       border-top: 1px solid var(--border);
       background: var(--surface);
-      padding: 16px 0 20px;
+      padding: 16px 0 24px;
+      box-shadow: var(--shadow-card);
     }
 
     .mobile-drawer.is-open {
@@ -199,329 +235,463 @@
 
     .mobile-drawer a {
       display: block;
-      padding: 10px 0;
-      font-weight: 500;
+      padding: 12px 0;
+      font-weight: 600;
       color: var(--text-secondary);
       border-bottom: 1px solid var(--border);
     }
 
     .mobile-drawer a.mobile-drawer-cta {
-      margin-top: 12px;
+      margin-top: 16px;
       border-bottom: none;
       display: inline-flex;
       width: 100%;
       color: #ffffff;
-      padding: 0 20px;
     }
 
-    /* Buttons */
+    /* Pill Buttons (CareWell Style) */
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      min-height: 44px;
-      padding: 0 20px;
-      border-radius: var(--radius);
-      border: 1px solid var(--primary);
-      background: var(--primary);
+      min-height: 46px;
+      padding: 0 24px;
+      border-radius: var(--radius-pill);
+      border: 1px solid var(--blue);
+      background: var(--blue);
       color: #ffffff;
       font-size: 0.9375rem;
-      font-weight: 600;
+      font-weight: 700;
       letter-spacing: -0.01em;
       white-space: nowrap;
       cursor: pointer;
-      transition: background-color 0.15s ease, border-color 0.15s ease, transform 0.12s ease;
+      box-shadow: 0 8px 20px -4px rgba(0, 102, 220, 0.35);
+      transition: background-color 0.18s ease, border-color 0.18s ease, transform 0.14s ease, box-shadow 0.18s ease;
     }
 
     .btn:hover {
-      background: var(--primary-hover);
-      border-color: var(--primary-hover);
+      background: var(--blue-hover);
+      border-color: var(--blue-hover);
+      transform: translateY(-1px);
+      box-shadow: 0 12px 24px -4px rgba(0, 102, 220, 0.45);
     }
 
     .btn:active {
       transform: scale(0.98);
     }
 
-    .btn-primary-accent {
-      background: var(--accent);
-      border-color: var(--accent);
-      color: #ffffff;
+    .btn-white {
+      background: #ffffff;
+      border-color: #ffffff;
+      color: var(--navy);
+      box-shadow: 0 12px 28px -4px rgba(5, 45, 98, 0.22);
     }
 
-    .btn-primary-accent:hover {
-      background: var(--accent-hover);
-      border-color: var(--accent-hover);
+    .btn-white:hover {
+      background: #f0f7ff;
+      border-color: #f0f7ff;
+      color: var(--blue);
+      box-shadow: 0 16px 32px -4px rgba(5, 45, 98, 0.3);
+    }
+
+    .btn-glass-hero {
+      background: rgba(255, 255, 255, 0.16);
+      border-color: rgba(255, 255, 255, 0.48);
+      color: #ffffff;
+      box-shadow: none;
+      backdrop-filter: blur(8px);
+    }
+
+    .btn-glass-hero:hover {
+      background: rgba(255, 255, 255, 0.28);
+      border-color: #ffffff;
+      box-shadow: none;
     }
 
     .btn-secondary {
-      background: var(--surface);
+      background: var(--surface-soft);
       border-color: var(--border-strong);
-      color: var(--primary);
+      color: var(--blue);
+      box-shadow: none;
     }
 
     .btn-secondary:hover {
-      background: var(--surface-muted);
-      border-color: var(--primary);
+      background: var(--surface-sky);
+      border-color: var(--blue);
+      color: var(--blue-hover);
+      box-shadow: none;
     }
 
-    .btn-text {
-      min-height: auto;
-      padding: 0;
-      border: none;
-      background: transparent;
-      color: var(--accent);
-      font-weight: 600;
-      border-bottom: 1px solid var(--accent);
-      border-radius: 0;
-      padding-bottom: 2px;
+    /* CareWell Sky-Blue Hero Banner */
+    .hero-wrapper {
+      padding: 24px 0 36px;
     }
 
-    .btn-text:hover {
-      background: transparent;
-      color: var(--primary);
-      border-bottom-color: var(--primary);
+    .hero-banner {
+      position: relative;
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 72% 28%, rgba(135, 212, 255, 0.55) 0%, rgba(135, 212, 255, 0) 48%),
+        radial-gradient(circle at 15% 88%, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 42%),
+        linear-gradient(128deg, #0058c4 0%, #1482eb 52%, #47adff 100%);
+      color: #ffffff;
+      padding: 52px 52px 44px;
+      box-shadow: var(--shadow-blue);
+      overflow: hidden;
     }
 
-    /* Hero Section */
-    .hero {
-      padding: 56px 0 0;
-      border-bottom: 1px solid var(--border);
-      background: var(--bg);
+    .hero-banner::before {
+      content: "";
+      position: absolute;
+      width: 520px;
+      height: 520px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(255, 255, 255, 0.22) 0%, rgba(255, 255, 255, 0) 70%);
+      top: -160px;
+      right: 12%;
+      pointer-events: none;
     }
 
     .hero-grid {
+      position: relative;
+      z-index: 2;
       display: grid;
-      grid-template-columns: minmax(0, 1.15fr) minmax(320px, 0.85fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 1.08fr) minmax(340px, 0.92fr);
+      gap: 44px;
       align-items: center;
-      padding-bottom: 48px;
     }
 
     .hero-copy h1 {
-      font-size: clamp(2.1rem, 3.6vw, 2.95rem);
+      font-size: clamp(2.25rem, 3.9vw, 3.35rem);
       line-height: 1.08;
       letter-spacing: -0.03em;
-      font-weight: 700;
-      color: var(--primary);
-      max-width: 21ch;
-      margin-bottom: 20px;
+      font-weight: 800;
+      color: #ffffff;
+      max-width: 18ch;
+      margin-bottom: 18px;
+      text-wrap: balance;
     }
 
     .hero-subtext {
-      font-size: 1.125rem;
-      line-height: 1.55;
-      color: var(--text-secondary);
-      max-width: 48ch;
-      margin-bottom: 28px;
+      font-size: 1.08rem;
+      line-height: 1.6;
+      color: rgba(255, 255, 255, 0.92);
+      max-width: 46ch;
+      margin-bottom: 30px;
     }
 
     .hero-actions {
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 12px;
+      gap: 14px;
+      margin-bottom: 34px;
     }
 
-    /* Hero Visual Frame */
-    .hero-panel {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      overflow: hidden;
-    }
-
-    .hero-diagram {
-      background: linear-gradient(160deg, #0f292e 0%, #14383e 100%);
-      padding: 24px;
-      border-bottom: 1px solid var(--border);
-      position: relative;
-    }
-
-    .hero-diagram svg {
-      display: block;
-      width: 100%;
-      height: auto;
-    }
-
-    .hero-panel-meta {
+    .hero-meta-bar {
       display: grid;
-      grid-template-columns: 1fr 1fr;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+      max-width: 500px;
     }
 
-    .hero-meta-cell {
-      padding: 16px 20px;
-      font-size: 0.875rem;
-    }
-
-    .hero-meta-cell + .hero-meta-cell {
-      border-left: 1px solid var(--border);
+    .hero-meta-card {
+      background: rgba(255, 255, 255, 0.14);
+      border: 1px solid rgba(255, 255, 255, 0.3);
+      border-radius: 16px;
+      padding: 14px 18px;
+      backdrop-filter: blur(10px);
     }
 
     .hero-meta-label {
       display: block;
-      color: var(--text-muted);
-      margin-bottom: 3px;
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
+      color: rgba(255, 255, 255, 0.84);
+      margin-bottom: 2px;
+      font-weight: 500;
     }
 
     .hero-meta-value {
-      font-weight: 600;
-      color: var(--primary);
+      display: block;
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: #ffffff;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Trust Strip directly below hero grid */
+    /* Right Hero Visual Showcase + Floating Feature Cards */
+    .hero-showcase {
+      position: relative;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 215px;
+      gap: 16px;
+      align-items: center;
+    }
+
+    .hero-photo-frame {
+      position: relative;
+      border-radius: 22px;
+      overflow: hidden;
+      background: linear-gradient(180deg, #cbe7ff 0%, #ffffff 100%);
+      border: 3px solid rgba(255, 255, 255, 0.65);
+      box-shadow: var(--shadow-float);
+      aspect-ratio: 4 / 3.3;
+    }
+
+    .hero-photo-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center top;
+    }
+
+    .hero-floating-stack {
+      display: grid;
+      gap: 12px;
+    }
+
+    .hero-float-item {
+      background: rgba(255, 255, 255, 0.95);
+      color: var(--navy);
+      border-radius: 18px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      box-shadow: var(--shadow-float);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+    }
+
+    .hero-float-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: var(--surface-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+
+    .hero-float-icon svg {
+      width: 20px;
+      height: 20px;
+    }
+
+    .hero-float-title {
+      display: block;
+      font-size: 0.875rem;
+      font-weight: 700;
+      line-height: 1.25;
+      color: var(--navy);
+    }
+
+    .hero-float-sub {
+      display: block;
+      font-size: 0.75rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Trust Strip directly below hero */
     .trust-strip {
-      border-top: 1px solid var(--border);
+      margin-top: 22px;
       background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 22px;
+      box-shadow: var(--shadow-card);
+      padding: 24px 32px;
     }
 
     .trust-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 28px;
     }
 
     .trust-item {
-      padding: 22px 24px 22px 0;
       display: flex;
       align-items: flex-start;
-      gap: 14px;
+      gap: 16px;
     }
 
     .trust-item + .trust-item {
-      padding-left: 24px;
+      padding-left: 28px;
       border-left: 1px solid var(--border);
+    }
+
+    .trust-icon-box {
+      width: 44px;
+      height: 44px;
+      border-radius: 12px;
+      background: var(--surface-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
     }
 
     .trust-icon {
       width: 22px;
       height: 22px;
-      color: var(--accent);
-      flex-shrink: 0;
-      margin-top: 2px;
     }
 
     .trust-title {
-      font-size: 0.96875rem;
+      font-size: 1rem;
       font-weight: 700;
-      color: var(--primary);
-      margin-bottom: 3px;
+      color: var(--navy);
+      margin-bottom: 4px;
     }
 
     .trust-desc {
       font-size: 0.875rem;
-      color: var(--text-muted);
-      line-height: 1.45;
+      color: var(--text-secondary);
+      line-height: 1.5;
     }
 
-    /* Shared Section Layout */
+    /* Shared Section Styling */
     .section {
-      padding: 76px 0;
-      border-bottom: 1px solid var(--border);
-    }
-
-    .section-surface {
-      background: var(--surface);
+      padding: 72px 0;
     }
 
     .section-head {
-      display: grid;
-      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-      gap: 32px;
-      align-items: start;
+      max-width: 680px;
       margin-bottom: 40px;
     }
 
     .section-head h2 {
-      font-size: clamp(1.65rem, 3vw, 2.35rem);
-      line-height: 1.15;
+      font-size: clamp(1.85rem, 3.2vw, 2.55rem);
+      line-height: 1.14;
       letter-spacing: -0.025em;
-      font-weight: 700;
-      color: var(--primary);
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
+      text-wrap: balance;
     }
 
     .section-head p {
       color: var(--text-secondary);
-      max-width: 54ch;
-      font-size: 1rem;
+      font-size: 1.03rem;
+      line-height: 1.6;
     }
 
-    /* Core Treatments 3-Col Architectural Grid */
+    /* Core Treatments 3-Col CareWell Image + Floating Icon Cards */
     .treatments-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
-      border-top: 1px solid var(--border);
-      border-left: 1px solid var(--border);
-      background: var(--surface);
+      gap: 24px;
     }
 
     .treatment-card {
-      padding: 32px 28px;
-      border-right: 1px solid var(--border);
-      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      overflow: hidden;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 24px;
-      transition: background-color 0.15s ease;
+      box-shadow: var(--shadow-card);
+      transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
     }
 
     .treatment-card:hover {
-      background: #fbfcfc;
+      transform: translateY(-4px);
+      border-color: var(--border-strong);
+      box-shadow: 0 22px 44px -10px rgba(0, 74, 158, 0.14);
+    }
+
+    .treatment-media {
+      position: relative;
+      aspect-ratio: 16 / 10;
+      background: linear-gradient(135deg, #d7ebff 0%, #f0f7ff 100%);
+      overflow: hidden;
+    }
+
+    .treatment-media img,
+    .treatment-media svg {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .treatment-body {
+      padding: 0 26px 26px;
+      display: flex;
+      flex-direction: column;
+      flex: 1;
+      justify-content: space-between;
     }
 
     .treatment-head {
       display: flex;
-      align-items: flex-start;
+      align-items: flex-end;
       justify-content: space-between;
       gap: 12px;
-      margin-bottom: 18px;
+      margin-top: -24px;
+      margin-bottom: 16px;
+      position: relative;
+      z-index: 2;
+    }
+
+    .treatment-icon-badge {
+      width: 48px;
+      height: 48px;
+      border-radius: 14px;
+      background: var(--blue);
+      color: #ffffff;
+      display: grid;
+      place-items: center;
+      border: 3px solid var(--surface);
+      box-shadow: 0 8px 18px rgba(0, 102, 220, 0.28);
+      flex-shrink: 0;
     }
 
     .treatment-icon {
-      width: 24px;
-      height: 24px;
-      color: var(--primary);
-      flex-shrink: 0;
-      margin-top: 2px;
+      width: 22px;
+      height: 22px;
     }
 
     .treatment-price-group {
       text-align: right;
+      padding-top: 28px;
     }
 
     .treatment-price {
       display: block;
       font-size: 1.125rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-weight: 800;
+      color: var(--blue);
       font-variant-numeric: tabular-nums;
       letter-spacing: -0.01em;
     }
 
     .treatment-unit {
       display: block;
-      font-size: 0.8125rem;
+      font-size: 0.78rem;
+      font-weight: 600;
       color: var(--text-muted);
     }
 
     .treatment-card h3 {
-      font-size: 1.3125rem;
+      font-size: 1.32rem;
       line-height: 1.25;
       letter-spacing: -0.015em;
-      color: var(--primary);
-      margin-bottom: 10px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 8px;
     }
 
     .treatment-outcome {
       font-size: 0.9375rem;
       color: var(--text-secondary);
-      margin-bottom: 20px;
+      margin-bottom: 18px;
     }
 
     .treatment-specs {
       list-style: none;
       border-top: 1px solid var(--border);
+      margin-bottom: 22px;
     }
 
     .treatment-specs li {
@@ -535,32 +705,47 @@
     }
 
     .spec-check {
-      width: 16px;
-      height: 16px;
-      color: var(--accent);
+      width: 17px;
+      height: 17px;
+      color: var(--blue);
       flex-shrink: 0;
-      margin-top: 3px;
+      margin-top: 2px;
     }
 
-    .treatment-footer {
-      padding-top: 4px;
+    .treatment-footer .btn {
+      width: 100%;
     }
 
     .fee-footnote {
-      margin-top: 20px;
-      padding: 16px 20px;
+      margin-top: 24px;
+      padding: 18px 24px;
       border: 1px solid var(--border);
-      background: var(--surface-muted);
-      border-radius: var(--radius);
+      background: var(--surface);
+      border-radius: 16px;
       font-size: 0.875rem;
       color: var(--text-secondary);
       display: flex;
       flex-wrap: wrap;
       justify-content: space-between;
       gap: 12px;
+      box-shadow: var(--shadow-card);
     }
 
-    /* Two-Step Estimator Layout */
+    /* CareWell Vibrant Blue Band: Two-Step Consultation Estimator */
+    .estimator-band-wrap {
+      padding: 16px 0 40px;
+    }
+
+    .estimator-band {
+      border-radius: 28px;
+      background:
+        radial-gradient(circle at 12% 20%, rgba(112, 198, 255, 0.35) 0%, rgba(112, 198, 255, 0) 45%),
+        linear-gradient(135deg, #004eb0 0%, #0066dc 52%, #1d8cf8 100%);
+      padding: 52px;
+      box-shadow: var(--shadow-blue);
+      color: #ffffff;
+    }
+
     .estimator-grid {
       display: grid;
       grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
@@ -569,45 +754,49 @@
     }
 
     .estimator-intro h2 {
-      font-size: clamp(1.65rem, 3vw, 2.3rem);
-      line-height: 1.15;
+      font-size: clamp(1.8rem, 3vw, 2.45rem);
+      line-height: 1.14;
       letter-spacing: -0.025em;
-      color: var(--primary);
+      font-weight: 800;
+      color: #ffffff;
       margin-bottom: 14px;
     }
 
     .estimator-intro > p {
-      color: var(--text-secondary);
+      color: rgba(255, 255, 255, 0.9);
       margin-bottom: 24px;
       max-width: 44ch;
     }
 
     .live-preview-box {
-      background: var(--surface);
-      border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 24px;
+      background: rgba(255, 255, 255, 0.97);
+      color: var(--navy);
+      border: 1px solid rgba(255, 255, 255, 0.6);
+      border-radius: var(--radius-card);
+      padding: 26px;
       margin-bottom: 16px;
+      box-shadow: var(--shadow-float);
     }
 
     .preview-heading {
-      font-size: 0.875rem;
+      font-size: 0.8125rem;
       font-weight: 700;
-      color: var(--text-muted);
-      margin-bottom: 12px;
+      color: var(--blue);
+      margin-bottom: 8px;
     }
 
     .preview-treatment {
-      font-size: 1.25rem;
-      font-weight: 700;
-      color: var(--primary);
+      font-size: 1.18rem;
+      font-weight: 800;
+      color: var(--navy);
       margin-bottom: 6px;
+      line-height: 1.3;
     }
 
     .preview-fee {
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--accent);
+      font-size: 1.65rem;
+      font-weight: 800;
+      color: var(--blue);
       font-variant-numeric: tabular-nums;
       margin-bottom: 14px;
     }
@@ -630,42 +819,45 @@
     }
 
     .preview-row strong {
-      color: var(--primary);
+      color: var(--navy);
       text-align: right;
       font-variant-numeric: tabular-nums;
     }
 
     .demo-notice {
-      padding: 14px 16px;
-      border: 1px solid var(--border);
-      background: var(--amber-soft);
-      border-radius: var(--radius);
+      padding: 14px 18px;
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 16px;
       font-size: 0.84375rem;
-      color: #4f360d;
+      color: #ffffff;
       line-height: 1.5;
+      backdrop-filter: blur(8px);
     }
 
-    /* Form Card */
+    /* Form Card inside Blue Band */
     .estimator-card {
       background: var(--surface);
-      border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      color: var(--navy);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      border-radius: var(--radius-card);
       overflow: hidden;
+      box-shadow: var(--shadow-float);
     }
 
     .step-header {
       display: grid;
       grid-template-columns: 1fr 1fr;
       border-bottom: 1px solid var(--border);
-      background: var(--bg);
+      background: var(--surface-soft);
     }
 
     .step-tab {
       padding: 16px 20px;
       font-size: 0.875rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--text-muted);
-      border-bottom: 2px solid transparent;
+      border-bottom: 3px solid transparent;
       display: flex;
       align-items: center;
       gap: 10px;
@@ -677,24 +869,31 @@
 
     .step-tab.is-active {
       background: var(--surface);
-      color: var(--primary);
-      border-bottom-color: var(--accent);
+      color: var(--navy);
+      border-bottom-color: var(--blue);
     }
 
     .step-tab.is-complete {
-      color: var(--accent);
+      color: var(--blue);
     }
 
     .step-num {
-      width: 24px;
-      height: 24px;
-      border: 1px solid currentColor;
-      border-radius: var(--radius);
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--surface-sky);
+      color: var(--blue);
       display: grid;
       place-items: center;
       font-size: 0.8125rem;
+      font-weight: 800;
       font-variant-numeric: tabular-nums;
       flex-shrink: 0;
+    }
+
+    .step-tab.is-active .step-num {
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .form-body {
@@ -712,8 +911,8 @@
     .field-label {
       display: block;
       font-size: 0.9375rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--navy);
       margin-bottom: 8px;
     }
 
@@ -727,7 +926,7 @@
     .field-error {
       display: none;
       font-size: 0.8125rem;
-      font-weight: 600;
+      font-weight: 700;
       color: var(--error);
       margin-top: 6px;
     }
@@ -764,34 +963,34 @@
       display: block;
       padding: 14px 16px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      border-radius: var(--radius-inner);
       background: var(--surface);
       cursor: pointer;
-      transition: border-color 0.15s ease, background-color 0.15s ease;
+      transition: border-color 0.15s ease, background-color 0.15s ease, box-shadow 0.15s ease;
       height: 100%;
     }
 
     .option-face:hover {
-      border-color: var(--primary);
+      border-color: var(--blue);
       background: var(--bg);
     }
 
     .option-card input:checked + .option-face {
-      border-color: var(--accent);
-      background: var(--surface-tint);
-      box-shadow: inset 0 0 0 1px var(--accent);
+      border-color: var(--blue);
+      background: var(--surface-soft);
+      box-shadow: inset 0 0 0 1px var(--blue);
     }
 
     .option-card input:focus-visible + .option-face {
-      outline: 2px solid var(--accent);
+      outline: 2px solid var(--blue);
       outline-offset: 2px;
     }
 
     .option-title {
       display: block;
-      font-weight: 600;
+      font-weight: 700;
       font-size: 0.9375rem;
-      color: var(--primary);
+      color: var(--navy);
       margin-bottom: 3px;
     }
 
@@ -806,29 +1005,30 @@
     .select-input,
     .textarea-input {
       width: 100%;
-      min-height: 44px;
+      min-height: 46px;
       padding: 10px 14px;
       border: 1px solid var(--border-strong);
-      border-radius: var(--radius);
+      border-radius: var(--radius-inner);
       background: var(--surface);
-      color: var(--primary);
-      transition: border-color 0.15s ease;
+      color: var(--navy);
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
     }
 
     .textarea-input {
-      min-height: 82px;
+      min-height: 84px;
       resize: vertical;
     }
 
     .text-input::placeholder,
     .textarea-input::placeholder {
-      color: #546b6f;
+      color: #6b8299;
     }
 
     .text-input:focus,
     .select-input:focus,
     .textarea-input:focus {
-      border-color: var(--accent);
+      border-color: var(--blue);
+      box-shadow: 0 0 0 3px rgba(0, 102, 220, 0.12);
     }
 
     .text-input.has-error {
@@ -848,7 +1048,7 @@
       align-items: center;
       justify-content: space-between;
       gap: 12px;
-      padding-top: 8px;
+      padding-top: 12px;
       border-top: 1px solid var(--border);
     }
 
@@ -865,7 +1065,8 @@
 
     .summary-header h3 {
       font-size: 1.375rem;
-      color: var(--primary);
+      font-weight: 800;
+      color: var(--navy);
       margin-bottom: 6px;
     }
 
@@ -887,7 +1088,7 @@
     .summary-table th {
       text-align: left;
       padding: 11px 12px 11px 0;
-      font-weight: 500;
+      font-weight: 600;
       color: var(--text-muted);
       font-size: 0.875rem;
       width: 38%;
@@ -895,13 +1096,13 @@
 
     .summary-table td {
       padding: 11px 0;
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--navy);
       font-size: 0.9375rem;
       font-variant-numeric: tabular-nums;
     }
 
-    /* Patient Journey 3-Column */
+    /* Patient Journey 3-Column CareWell Cards */
     .journey-grid {
       display: grid;
       grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -909,27 +1110,38 @@
     }
 
     .journey-step {
-      background: var(--bg);
+      background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: var(--radius);
-      padding: 28px;
+      border-radius: var(--radius-card);
+      padding: 30px 28px;
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 20px;
+      gap: 22px;
+      box-shadow: var(--shadow-card);
     }
 
-    .journey-step-label {
-      font-size: 0.875rem;
-      font-weight: 700;
-      color: var(--accent);
-      margin-bottom: 8px;
+    .journey-icon-wrap {
+      width: 46px;
+      height: 46px;
+      border-radius: 14px;
+      background: var(--surface-soft);
+      color: var(--blue);
+      display: grid;
+      place-items: center;
+      margin-bottom: 16px;
+    }
+
+    .journey-icon-wrap svg {
+      width: 22px;
+      height: 22px;
     }
 
     .journey-step h3 {
-      font-size: 1.2rem;
-      line-height: 1.25;
-      color: var(--primary);
+      font-size: 1.25rem;
+      line-height: 1.28;
+      font-weight: 800;
+      color: var(--navy);
       margin-bottom: 10px;
     }
 
@@ -942,24 +1154,33 @@
       padding-top: 14px;
       border-top: 1px solid var(--border);
       font-size: 0.875rem;
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--blue);
     }
 
-    /* FAQ Accordion */
+    /* FAQ Accordion (CareWell Card Style) */
     .faq-layout {
       display: grid;
-      grid-template-columns: minmax(0, 0.72fr) minmax(0, 1.28fr);
-      gap: 48px;
+      grid-template-columns: minmax(0, 0.78fr) minmax(0, 1.22fr);
+      gap: 44px;
       align-items: start;
     }
 
+    .faq-aside {
+      background: linear-gradient(155deg, #ffffff 0%, #ebf4ff 100%);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-card);
+      padding: 32px;
+      box-shadow: var(--shadow-card);
+    }
+
     .faq-aside h2 {
-      font-size: clamp(1.65rem, 3vw, 2.25rem);
+      font-size: clamp(1.75rem, 2.8vw, 2.25rem);
       line-height: 1.15;
       letter-spacing: -0.025em;
-      color: var(--primary);
-      margin-bottom: 14px;
+      font-weight: 800;
+      color: var(--navy);
+      margin-bottom: 12px;
     }
 
     .faq-aside p {
@@ -968,24 +1189,34 @@
     }
 
     .faq-list {
-      border-top: 1px solid var(--border);
+      display: grid;
+      gap: 12px;
     }
 
     .faq-item {
-      border-bottom: 1px solid var(--border);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 0 22px;
+      box-shadow: var(--shadow-card);
+      transition: border-color 0.15s ease;
+    }
+
+    .faq-item[open] {
+      border-color: var(--border-strong);
     }
 
     .faq-item summary {
       list-style: none;
       cursor: pointer;
-      padding: 20px 4px;
+      padding: 20px 0;
       display: flex;
       align-items: center;
       justify-content: space-between;
-      gap: 20px;
-      font-size: 1.0625rem;
-      font-weight: 600;
-      color: var(--primary);
+      gap: 18px;
+      font-size: 1.02rem;
+      font-weight: 700;
+      color: var(--navy);
     }
 
     .faq-item summary::-webkit-details-marker {
@@ -993,78 +1224,89 @@
     }
 
     .faq-item summary:hover {
-      color: var(--accent);
+      color: var(--blue);
     }
 
     .faq-toggle-icon {
-      width: 20px;
-      height: 20px;
+      width: 30px;
+      height: 30px;
+      border-radius: 50%;
+      background: var(--surface-soft);
+      padding: 6px;
       flex-shrink: 0;
-      color: var(--primary);
-      transition: transform 0.2s ease;
+      color: var(--blue);
+      transition: transform 0.2s ease, background-color 0.2s ease;
     }
 
     .faq-item[open] .faq-toggle-icon {
       transform: rotate(45deg);
-      color: var(--accent);
+      background: var(--blue);
+      color: #ffffff;
     }
 
     .faq-answer {
-      padding: 0 36px 20px 4px;
-      font-size: 0.96875rem;
+      padding: 0 24px 20px 0;
+      font-size: 0.95rem;
       color: var(--text-secondary);
       line-height: 1.65;
     }
 
-    /* Clinic Info Band */
-    .clinic-band {
-      padding: 48px 0;
-      background: var(--primary);
-      color: #ffffff;
+    /* CareWell Floating Appointment CTA Banner + Clinic Band */
+    .clinic-section {
+      padding: 24px 0 64px;
     }
 
-    .clinic-grid {
+    .clinic-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 26px;
+      padding: 40px 44px;
+      box-shadow: var(--shadow-card);
       display: grid;
-      grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
-      gap: 32px;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: 36px;
       align-items: center;
     }
 
-    .clinic-band h2 {
-      font-size: clamp(1.5rem, 2.8vw, 2rem);
+    .clinic-card h2 {
+      font-size: clamp(1.55rem, 2.6vw, 2.05rem);
       line-height: 1.2;
+      font-weight: 800;
+      color: var(--navy);
       margin-bottom: 10px;
       letter-spacing: -0.02em;
     }
 
-    .clinic-band p {
-      color: #cfe0e2;
+    .clinic-card p {
+      color: var(--text-secondary);
       max-width: 52ch;
       font-size: 0.96875rem;
+      margin-bottom: 22px;
     }
 
     .clinic-details {
-      border: 1px solid rgba(255, 255, 255, 0.22);
-      border-radius: var(--radius);
-      padding: 22px 24px;
+      border: 1px solid var(--border);
+      border-radius: 18px;
+      padding: 24px;
       display: grid;
-      gap: 10px;
-      font-size: 0.9375rem;
-      background: rgba(255, 255, 255, 0.04);
+      gap: 12px;
+      font-size: 0.92rem;
+      background: var(--surface-soft);
     }
 
     .clinic-details strong {
-      color: #ffffff;
+      color: var(--navy);
     }
 
     .clinic-details span {
-      color: #cfe0e2;
+      color: var(--text-secondary);
     }
 
     /* Footer */
     .site-footer {
-      padding: 28px 0;
-      background: var(--bg);
+      padding: 32px 0 40px;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
       color: var(--text-muted);
       font-size: 0.875rem;
     }
@@ -1078,17 +1320,16 @@
     }
 
     .footer-brand {
-      font-weight: 600;
-      color: var(--primary);
+      font-weight: 700;
+      color: var(--navy);
     }
 
     /* Responsive Breakpoints */
-    @media (max-width: 980px) {
+    @media (max-width: 1040px) {
       .hero-grid,
-      .section-head,
       .estimator-grid,
       .faq-layout,
-      .clinic-grid {
+      .clinic-card {
         grid-template-columns: 1fr;
       }
 
@@ -1098,12 +1339,9 @@
         grid-template-columns: 1fr;
       }
 
-      .trust-item {
-        padding: 18px 0;
-      }
-
       .trust-item + .trust-item {
         padding-left: 0;
+        padding-top: 20px;
         border-left: none;
         border-top: 1px solid var(--border);
       }
@@ -1122,16 +1360,21 @@
         display: inline-flex;
       }
 
-      .radio-grid,
-      .radio-grid-3,
-      .two-col-inputs,
-      .hero-panel-meta {
+      .hero-banner,
+      .estimator-band {
+        padding: 32px 24px;
+        border-radius: 22px;
+      }
+
+      .hero-showcase {
         grid-template-columns: 1fr;
       }
 
-      .hero-meta-cell + .hero-meta-cell {
-        border-left: none;
-        border-top: 1px solid var(--border);
+      .radio-grid,
+      .radio-grid-3,
+      .two-col-inputs,
+      .hero-meta-bar {
+        grid-template-columns: 1fr;
       }
 
       .step-header {
@@ -1144,35 +1387,24 @@
       }
 
       .section {
-        padding: 56px 0;
-      }
-
-      .hero {
-        padding-top: 36px;
+        padding: 52px 0;
       }
 
       .form-body,
-      .summary-box {
-        padding: 20px;
+      .summary-box,
+      .clinic-card {
+        padding: 22px;
       }
 
       .nav-actions .btn {
-        padding: 0 14px;
+        padding: 0 16px;
         font-size: 0.875rem;
       }
     }
 
     @media (max-width: 580px) {
       .wrap {
-        width: min(100% - 32px, 1200px);
-      }
-
-      .brand {
-        font-size: 0.9375rem;
-        white-space: normal;
-        line-height: 1.25;
-        min-width: 0;
-        flex-shrink: 1;
+        width: min(100% - 28px, 1240px);
       }
 
       .nav-actions .btn {
@@ -1188,13 +1420,14 @@
     <div class="wrap nav-bar">
       <a class="brand" href="#top" aria-label="Harbourview Dental and Implants home">
         <span class="brand-mark" aria-hidden="true">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none">
-            <rect x="2" y="2" width="12" height="12" stroke="#0f292e" stroke-width="1.5"/>
-            <line x1="8" y1="2" x2="8" y2="14" stroke="#146b68" stroke-width="1.5"/>
-            <line x1="2" y1="8" x2="14" y2="8" stroke="#0f292e" stroke-width="1.5"/>
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none">
+            <path d="M10 3.5V16.5M3.5 10H16.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>
           </svg>
         </span>
-        <span>Harbourview Dental and Implants</span>
+        <span class="brand-text">
+          <span class="brand-title">Harbourview Dental</span>
+          <span class="brand-sub">Sydney CBD Implants and Aesthetics</span>
+        </span>
       </a>
 
       <nav class="nav-desktop" aria-label="Primary navigation">
@@ -1210,9 +1443,9 @@
         <a class="btn" href="#estimator">Book assessment</a>
         <button class="menu-toggle" type="button" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">
           <svg width="18" height="18" viewBox="0 0 18 18" fill="none" aria-hidden="true">
-            <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.5"/>
-            <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" stroke-width="1.5"/>
+            <line x1="2" y1="4.5" x2="16" y2="4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="9" x2="16" y2="9" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+            <line x1="2" y1="13.5" x2="16" y2="13.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
           </svg>
         </button>
       </div>
@@ -1226,240 +1459,316 @@
           <li><a href="#journey">Patient journey</a></li>
           <li><a href="#faq">Questions</a></li>
         </ul>
-        <a class="btn btn-primary-accent mobile-drawer-cta" href="#estimator">Book assessment</a>
+        <a class="btn mobile-drawer-cta" href="#estimator">Book assessment</a>
       </div>
     </div>
   </header>
 
   <main id="main-content">
-    <!-- Hero -->
-    <section class="hero" id="top">
-      <div class="wrap hero-grid">
-        <div class="hero-copy">
-          <h1>Implant and cosmetic dentistry in Sydney CBD.</h1>
-          <p class="hero-subtext">Specialist-led dental implants, porcelain veneers, and Invisalign aligners with upfront AUD fee plans and same-week clinical assessments.</p>
-          <div class="hero-actions">
-            <a class="btn btn-primary-accent" href="#estimator">Book assessment</a>
-            <a class="btn btn-secondary" href="#treatments">View fee guide</a>
+    <!-- CareWell Style Sky-Blue Hero Section -->
+    <section class="hero-wrapper" id="top">
+      <div class="wrap">
+        <div class="hero-banner">
+          <div class="hero-grid">
+            <div class="hero-copy">
+              <h1>Implant and cosmetic dentistry in Sydney CBD</h1>
+              <p class="hero-subtext">Specialist-led dental implants, porcelain veneers, and Invisalign aligners with upfront AUD fee plans and same-week clinical assessments.</p>
+              <div class="hero-actions">
+                <a class="btn btn-white" href="#estimator">Book assessment</a>
+                <a class="btn btn-glass-hero" href="#treatments">View fee guide</a>
+              </div>
+
+              <div class="hero-meta-bar" aria-label="Clinic location and initial consultation fee">
+                <div class="hero-meta-card">
+                  <span class="hero-meta-label">Clinic location</span>
+                  <span class="hero-meta-value">Level 8, 135 Macquarie St</span>
+                </div>
+                <div class="hero-meta-card">
+                  <span class="hero-meta-label">Initial assessment</span>
+                  <span class="hero-meta-value">$145 AUD (45 mins)</span>
+                </div>
+              </div>
+            </div>
+
+            <aside class="hero-showcase" aria-label="Specialist dental team and key capabilities">
+              <div class="hero-photo-frame">
+                <img src="./assets/dental-hero-specialist.jpg" alt="Harbourview Dental clinical specialist in bright sky-blue Sydney CBD suite" width="800" height="660" loading="eager">
+              </div>
+
+              <div class="hero-floating-stack">
+                <div class="hero-float-item">
+                  <span class="hero-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M7.5 4H16.5L15.2 11H8.8L7.5 4Z" stroke="currentColor" stroke-width="1.8"/>
+                      <line x1="9.5" y1="14" x2="14.5" y2="14" stroke="currentColor" stroke-width="1.8"/>
+                      <line x1="12" y1="14" x2="12" y2="20" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="hero-float-title">3D guided implants</span>
+                    <span class="hero-float-sub">CBCT digital protocol</span>
+                  </div>
+                </div>
+
+                <div class="hero-float-item">
+                  <span class="hero-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <rect x="4.5" y="4.5" width="6.5" height="15" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                      <rect x="13" y="4.5" width="6.5" height="15" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="hero-float-title">Porcelain veneers</span>
+                    <span class="hero-float-sub">Trial smile preview</span>
+                  </div>
+                </div>
+
+                <div class="hero-float-item">
+                  <span class="hero-float-icon" aria-hidden="true">
+                    <svg viewBox="0 0 24 24" fill="none">
+                      <path d="M3.5 13C3.5 8.5 7 5.5 12 5.5C17 5.5 20.5 8.5 20.5 13" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M6 17C7.2 14 9.5 12.5 12 12.5C14.5 12.5 16.8 14 18 17" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <span class="hero-float-title">Clear aligners</span>
+                    <span class="hero-float-sub">iTero 3D scan simulation</span>
+                  </div>
+                </div>
+              </div>
+            </aside>
           </div>
         </div>
 
-        <aside class="hero-panel" aria-label="Clinical digital diagnostics overview">
-          <div class="hero-diagram">
-            <svg viewBox="0 0 420 220" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Architectural 3D dental imaging schematic">
-              <rect x="0.5" y="0.5" width="419" height="219" stroke="#2c5359"/>
-              <line x1="0" y1="55" x2="420" y2="55" stroke="#1e4348" stroke-dasharray="3 4"/>
-              <line x1="0" y1="110" x2="420" y2="110" stroke="#1e4348" stroke-dasharray="3 4"/>
-              <line x1="0" y1="165" x2="420" y2="165" stroke="#1e4348" stroke-dasharray="3 4"/>
-              <line x1="105" y1="0" x2="105" y2="220" stroke="#1e4348" stroke-dasharray="3 4"/>
-              <line x1="210" y1="0" x2="210" y2="220" stroke="#1e4348" stroke-dasharray="3 4"/>
-              <line x1="315" y1="0" x2="315" y2="220" stroke="#1e4348" stroke-dasharray="3 4"/>
-
-              <path d="M90 166 C105 94, 155 58, 210 58 C265 58, 315 94, 330 166" stroke="#6cc2bd" stroke-width="1.5"/>
-              <path d="M124 160 C136 108, 170 84, 210 84 C250 84, 284 108, 296 160" stroke="#3d7b7e" stroke-width="1.25"/>
-
-              <rect x="195" y="46" width="30" height="24" rx="2" fill="#0f292e" stroke="#d59f47" stroke-width="1.5"/>
-              <rect x="158" y="57" width="26" height="22" rx="2" fill="#0f292e" stroke="#6cc2bd" stroke-width="1.25"/>
-              <rect x="236" y="57" width="26" height="22" rx="2" fill="#0f292e" stroke="#6cc2bd" stroke-width="1.25"/>
-              <rect x="128" y="86" width="24" height="22" rx="2" fill="#0f292e" stroke="#6cc2bd" stroke-width="1.25"/>
-              <rect x="268" y="86" width="24" height="22" rx="2" fill="#0f292e" stroke="#6cc2bd" stroke-width="1.25"/>
-
-              <line x1="210" y1="36" x2="210" y2="188" stroke="#d59f47" stroke-width="1" stroke-dasharray="4 3"/>
-              <circle cx="210" cy="58" r="3.5" fill="#d59f47"/>
-              <circle cx="171" cy="68" r="2.5" fill="#6cc2bd"/>
-              <circle cx="249" cy="68" r="2.5" fill="#6cc2bd"/>
-
-              <text x="20" y="26" fill="#b4d2d4" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">3D CBCT and iTero diagnostic protocol</text>
-              <text x="20" y="200" fill="#d59f47" font-family="Segoe UI, Arial, sans-serif" font-size="11" font-weight="600">Digital occlusal alignment</text>
-              <text x="276" y="200" fill="#b4d2d4" font-family="Segoe UI, Arial, sans-serif" font-size="11">Macquarie Street, Sydney</text>
-            </svg>
-          </div>
-          <div class="hero-panel-meta">
-            <div class="hero-meta-cell">
-              <span class="hero-meta-label">Clinic location</span>
-              <span class="hero-meta-value">Level 8, 135 Macquarie St</span>
+        <!-- Trust Stats Band -->
+        <div class="trust-strip">
+          <div class="trust-grid">
+            <div class="trust-item">
+              <span class="trust-icon-box" aria-hidden="true">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none">
+                  <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="8" y1="2" x2="8" y2="5" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="16" y1="2" x2="16" y2="5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <div>
+                <div class="trust-title">15+ years in Sydney CBD</div>
+                <p class="trust-desc">Established Macquarie Street practice focused on implant and aesthetic dentistry.</p>
+              </div>
             </div>
-            <div class="hero-meta-cell">
-              <span class="hero-meta-label">Initial assessment</span>
-              <span class="hero-meta-value">$145 AUD (45 mins)</span>
-            </div>
-          </div>
-        </aside>
-      </div>
 
-      <!-- Trust Stats Band -->
-      <div class="trust-strip">
-        <div class="wrap trust-grid">
-          <div class="trust-item">
-            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="3" y="4" width="18" height="17" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="3" y1="9" x2="21" y2="9" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="8" y1="2" x2="8" y2="5" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="16" y1="2" x2="16" y2="5" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <div>
-              <div class="trust-title">15+ years in Sydney CBD</div>
-              <p class="trust-desc">Established Macquarie Street practice focused on implant and aesthetic dentistry.</p>
+            <div class="trust-item">
+              <span class="trust-icon-box" aria-hidden="true">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none">
+                  <rect x="2.5" y="5.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="2.5" y1="10" x2="21.5" y2="10" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="6.5" y1="14.5" x2="11.5" y2="14.5" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <div>
+                <div class="trust-title">0% interest payment plans</div>
+                <p class="trust-desc">Structured weekly or fortnightly instalments over 6 to 24 months, subject to approval.</p>
+              </div>
             </div>
-          </div>
 
-          <div class="trust-item">
-            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <rect x="2.5" y="5.5" width="19" height="13" rx="2" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="2.5" y1="10" x2="21.5" y2="10" stroke="currentColor" stroke-width="1.5"/>
-              <line x1="6.5" y1="14.5" x2="11.5" y2="14.5" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <div>
-              <div class="trust-title">0% interest payment plans</div>
-              <p class="trust-desc">Structured weekly or fortnightly instalments over 6 to 24 months, subject to approval.</p>
-            </div>
-          </div>
-
-          <div class="trust-item">
-            <svg class="trust-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-              <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.5"/>
-              <polyline points="12 7 12 12 15.5 14" stroke="currentColor" stroke-width="1.5"/>
-            </svg>
-            <div>
-              <div class="trust-title">Same-week consultations</div>
-              <p class="trust-desc">Dedicated assessment times reserved weekly, including early morning and Saturday slots.</p>
+            <div class="trust-item">
+              <span class="trust-icon-box" aria-hidden="true">
+                <svg class="trust-icon" viewBox="0 0 24 24" fill="none">
+                  <circle cx="12" cy="12" r="9" stroke="currentColor" stroke-width="1.8"/>
+                  <polyline points="12 7 12 12 15.5 14" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </span>
+              <div>
+                <div class="trust-title">Same-week consultations</div>
+                <p class="trust-desc">Dedicated assessment times reserved weekly, including early morning and Saturday slots.</p>
+              </div>
             </div>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- 3 Core Treatments Grid -->
+    <!-- 3 Core Treatments Grid (CareWell Outcome Card Style) -->
     <section class="section" id="treatments">
       <div class="wrap">
         <div class="section-head">
-          <h2>Core treatments and guide fees</h2>
+          <h2>Core treatments and <span class="accent-blue">transparent guide fees</span></h2>
           <p>Every treatment plan begins with digital diagnostics and a written itemised schedule in Australian dollars before any clinical work proceeds.</p>
         </div>
 
         <div class="treatments-grid">
           <!-- Treatment 1 -->
           <article class="treatment-card">
-            <div>
-              <div class="treatment-head">
-                <svg class="treatment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M7.5 4H16.5L15.2 11H8.8L7.5 4Z" stroke="currentColor" stroke-width="1.5"/>
-                  <line x1="9.5" y1="14" x2="14.5" y2="14" stroke="currentColor" stroke-width="1.5"/>
-                  <line x1="10" y1="17" x2="14" y2="17" stroke="currentColor" stroke-width="1.5"/>
-                  <line x1="12" y1="17" x2="12" y2="20.5" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-                <div class="treatment-price-group">
-                  <span class="treatment-price">From $4,200 AUD</span>
-                  <span class="treatment-unit">Single implant and crown</span>
-                </div>
-              </div>
-              <h3>Dental implants</h3>
-              <p class="treatment-outcome">Permanent single or multiple tooth replacement engineered to preserve jawbone structure and natural chewing function.</p>
-              <ul class="treatment-specs">
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>3D guided titanium placement for bone accuracy</span>
-                </li>
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Custom shade-matched Australian ceramic crown</span>
-                </li>
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Local anaesthetic or sleep sedation options</span>
-                </li>
-              </ul>
+            <div class="treatment-media">
+              <img src="./assets/dental-outcome-implant.jpg" alt="3D guided titanium dental implant and ceramic crown model" width="640" height="400" loading="lazy">
             </div>
-            <div class="treatment-footer">
-              <button class="btn btn-secondary" type="button" data-select-treatment="implants">Estimate implant plan</button>
+            <div class="treatment-body">
+              <div>
+                <div class="treatment-head">
+                  <span class="treatment-icon-badge" aria-hidden="true">
+                    <svg class="treatment-icon" viewBox="0 0 24 24" fill="none">
+                      <path d="M7.5 4H16.5L15.2 11H8.8L7.5 4Z" stroke="currentColor" stroke-width="1.8"/>
+                      <line x1="9.5" y1="14" x2="14.5" y2="14" stroke="currentColor" stroke-width="1.8"/>
+                      <line x1="10" y1="17" x2="14" y2="17" stroke="currentColor" stroke-width="1.8"/>
+                      <line x1="12" y1="17" x2="12" y2="20.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </span>
+                  <div class="treatment-price-group">
+                    <span class="treatment-price">From $4,200 AUD</span>
+                    <span class="treatment-unit">Single implant and crown</span>
+                  </div>
+                </div>
+                <h3>Dental implants</h3>
+                <p class="treatment-outcome">Permanent single or multiple tooth replacement engineered to preserve jawbone structure and natural chewing function.</p>
+                <ul class="treatment-specs">
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>3D guided titanium placement for bone accuracy</span>
+                  </li>
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Custom shade-matched Australian ceramic crown</span>
+                  </li>
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Local anaesthetic or sleep sedation options</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="treatment-footer">
+                <button class="btn btn-secondary" type="button" data-select-treatment="implants">Estimate implant plan</button>
+              </div>
             </div>
           </article>
 
           <!-- Treatment 2 -->
           <article class="treatment-card">
-            <div>
-              <div class="treatment-head">
-                <svg class="treatment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <rect x="4.5" y="4.5" width="6.5" height="15" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                  <rect x="13" y="4.5" width="6.5" height="15" rx="1.5" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-                <div class="treatment-price-group">
-                  <span class="treatment-price">From $1,650 AUD</span>
-                  <span class="treatment-unit">Per ceramic veneer</span>
-                </div>
-              </div>
-              <h3>Porcelain veneers</h3>
-              <p class="treatment-outcome">Hand-layered ceramic restorations calibrated to refine enamel shade, proportions, worn edges, and spacing.</p>
-              <ul class="treatment-specs">
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Per-tooth pricing with trial smile mock-up first</span>
-                </li>
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Conservative enamel preparation protocol</span>
-                </li>
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Stain-resistant lithium disilicate porcelain</span>
-                </li>
-              </ul>
+            <div class="treatment-media">
+              <img src="./assets/dental-outcome-veneers.jpg" alt="Porcelain veneer ceramic shade matching alongside natural smile" width="640" height="400" loading="lazy">
             </div>
-            <div class="treatment-footer">
-              <button class="btn btn-secondary" type="button" data-select-treatment="veneers">Estimate veneer plan</button>
+            <div class="treatment-body">
+              <div>
+                <div class="treatment-head">
+                  <span class="treatment-icon-badge" aria-hidden="true">
+                    <svg class="treatment-icon" viewBox="0 0 24 24" fill="none">
+                      <rect x="4.5" y="4.5" width="6.5" height="15" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                      <rect x="13" y="4.5" width="6.5" height="15" rx="1.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </span>
+                  <div class="treatment-price-group">
+                    <span class="treatment-price">From $1,650 AUD</span>
+                    <span class="treatment-unit">Per ceramic veneer</span>
+                  </div>
+                </div>
+                <h3>Porcelain veneers</h3>
+                <p class="treatment-outcome">Hand-layered ceramic restorations calibrated to refine enamel shade, proportions, worn edges, and spacing.</p>
+                <ul class="treatment-specs">
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Per-tooth pricing with trial smile mock-up first</span>
+                  </li>
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Conservative enamel preparation protocol</span>
+                  </li>
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Stain-resistant lithium disilicate porcelain</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="treatment-footer">
+                <button class="btn btn-secondary" type="button" data-select-treatment="veneers">Estimate veneer plan</button>
+              </div>
             </div>
           </article>
 
           <!-- Treatment 3 -->
           <article class="treatment-card">
-            <div>
-              <div class="treatment-head">
-                <svg class="treatment-icon" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-                  <path d="M3.5 13C3.5 8.5 7 5.5 12 5.5C17 5.5 20.5 8.5 20.5 13" stroke="currentColor" stroke-width="1.5"/>
-                  <path d="M6 17C7.2 14 9.5 12.5 12 12.5C14.5 12.5 16.8 14 18 17" stroke="currentColor" stroke-width="1.5"/>
-                </svg>
-                <div class="treatment-price-group">
-                  <span class="treatment-price">From $5,800 AUD</span>
-                  <span class="treatment-unit">Complete aligner course</span>
-                </div>
-              </div>
-              <h3>Invisalign clear aligners</h3>
-              <p class="treatment-outcome">Removable, custom-milled aligner trays planned with iTero 3D scanning for predictable orthodontic tooth movement.</p>
-              <ul class="treatment-specs">
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Digital outcome simulation during first visit</span>
-                </li>
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>All aligner stages and clinical reviews included</span>
-                </li>
-                <li>
-                  <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
-                    <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.5"/>
-                  </svg>
-                  <span>Custom clear retainers supplied at completion</span>
-                </li>
-              </ul>
+            <div class="treatment-media">
+              <svg viewBox="0 0 640 400" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="iTero 3D digital orthodontic aligner arch simulation">
+                <defs>
+                  <linearGradient id="skyBg" x1="0" y1="0" x2="640" y2="400" gradientUnits="userSpaceOnUse">
+                    <stop offset="0%" stop-color="#0b67d8"/>
+                    <stop offset="55%" stop-color="#2594f5"/>
+                    <stop offset="100%" stop-color="#7ec8ff"/>
+                  </linearGradient>
+                </defs>
+                <rect width="640" height="400" fill="url(#skyBg)"/>
+                <circle cx="510" cy="80" r="150" fill="#ffffff" fill-opacity="0.12"/>
+                <circle cx="120" cy="340" r="170" fill="#ffffff" fill-opacity="0.1"/>
+                <g opacity="0.24" stroke="#ffffff" stroke-width="1" stroke-dasharray="4 6">
+                  <line x1="0" y1="100" x2="640" y2="100"/>
+                  <line x1="0" y1="200" x2="640" y2="200"/>
+                  <line x1="0" y1="300" x2="640" y2="300"/>
+                  <line x1="160" y1="0" x2="160" y2="400"/>
+                  <line x1="320" y1="0" x2="320" y2="400"/>
+                  <line x1="480" y1="0" x2="480" y2="400"/>
+                </g>
+                <path d="M145 296 C168 156, 236 96, 320 96 C404 96, 472 156, 495 296" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+                <path d="M188 286 C205 186, 256 142, 320 142 C384 142, 435 186, 452 286" stroke="#b9e2ff" stroke-width="3" stroke-linecap="round"/>
+                <rect x="292" y="76" width="56" height="40" rx="12" fill="#ffffff" fill-opacity="0.92"/>
+                <rect x="228" y="96" width="50" height="38" rx="11" fill="#ffffff" fill-opacity="0.84"/>
+                <rect x="362" y="96" width="50" height="38" rx="11" fill="#ffffff" fill-opacity="0.84"/>
+                <rect x="176" y="142" width="44" height="38" rx="10" fill="#ffffff" fill-opacity="0.75"/>
+                <rect x="420" y="142" width="44" height="38" rx="10" fill="#ffffff" fill-opacity="0.75"/>
+                <rect x="144" y="200" width="40" height="38" rx="10" fill="#ffffff" fill-opacity="0.65"/>
+                <rect x="456" y="200" width="40" height="38" rx="10" fill="#ffffff" fill-opacity="0.65"/>
+              </svg>
             </div>
-            <div class="treatment-footer">
-              <button class="btn btn-secondary" type="button" data-select-treatment="invisalign">Estimate Invisalign plan</button>
+            <div class="treatment-body">
+              <div>
+                <div class="treatment-head">
+                  <span class="treatment-icon-badge" aria-hidden="true">
+                    <svg class="treatment-icon" viewBox="0 0 24 24" fill="none">
+                      <path d="M3.5 13C3.5 8.5 7 5.5 12 5.5C17 5.5 20.5 8.5 20.5 13" stroke="currentColor" stroke-width="1.8"/>
+                      <path d="M6 17C7.2 14 9.5 12.5 12 12.5C14.5 12.5 16.8 14 18 17" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                  </span>
+                  <div class="treatment-price-group">
+                    <span class="treatment-price">From $5,800 AUD</span>
+                    <span class="treatment-unit">Complete aligner course</span>
+                  </div>
+                </div>
+                <h3>Invisalign clear aligners</h3>
+                <p class="treatment-outcome">Removable, custom-milled aligner trays planned with iTero 3D scanning for predictable orthodontic tooth movement.</p>
+                <ul class="treatment-specs">
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Digital outcome simulation during first visit</span>
+                  </li>
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>All aligner stages and clinical reviews included</span>
+                  </li>
+                  <li>
+                    <svg class="spec-check" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                      <polyline points="3 8.5 6.5 12 13 4.5" stroke="currentColor" stroke-width="1.8"/>
+                    </svg>
+                    <span>Custom clear retainers supplied at completion</span>
+                  </li>
+                </ul>
+              </div>
+              <div class="treatment-footer">
+                <button class="btn btn-secondary" type="button" data-select-treatment="invisalign">Estimate Invisalign plan</button>
+              </div>
             </div>
           </article>
         </div>
@@ -1471,186 +1780,190 @@
       </div>
     </section>
 
-    <!-- Two-Step Consultation and Treatment Estimator -->
-    <section class="section section-surface" id="estimator">
-      <div class="wrap estimator-grid">
-        <div class="estimator-intro">
-          <h2>Two-step consultation estimator</h2>
-          <p>Choose your treatment focus and preferred appointment window to preview an indicative AUD estimate and generate a booking request summary.</p>
+    <!-- CareWell Vibrant Blue Band: Two-Step Consultation and Treatment Estimator -->
+    <section class="estimator-band-wrap" id="estimator">
+      <div class="wrap">
+        <div class="estimator-band">
+          <div class="estimator-grid">
+            <div class="estimator-intro">
+              <h2>Two-step consultation estimator</h2>
+              <p>Choose your treatment focus and preferred appointment window to preview an indicative AUD estimate and generate a booking request summary.</p>
 
-          <div class="live-preview-box" aria-live="polite">
-            <div class="preview-heading">Indicative fee preview</div>
-            <div class="preview-treatment" id="previewTreatmentName">Dental implants: Single tooth implant and crown</div>
-            <div class="preview-fee" id="previewPrice">From $4,200 AUD</div>
-            <div class="preview-rows">
-              <div class="preview-row">
-                <span>0% payment plan guide</span>
-                <strong id="previewWeekly">From $81 per week (12 months)</strong>
-              </div>
-              <div class="preview-row">
-                <span>Initial clinical assessment</span>
-                <strong>$145 AUD (45 mins)</strong>
-              </div>
-              <div class="preview-row">
-                <span>Rebate compatibility</span>
-                <strong id="previewRebate">Major dental via HICAPS</strong>
-              </div>
-            </div>
-          </div>
-
-          <div class="demo-notice">
-            <strong>Demo static form notice:</strong> This interactive estimator runs locally in your browser to demonstrate agency PPC conversion architecture. No patient information is stored or transmitted.
-          </div>
-        </div>
-
-        <div class="estimator-card">
-          <ol class="step-header" aria-label="Estimator progress" style="list-style:none;">
-            <li class="step-tab is-active" id="tabStep1" aria-current="step">
-              <span class="step-num">1</span>
-              <span>Treatment selection</span>
-            </li>
-            <li class="step-tab" id="tabStep2">
-              <span class="step-num">2</span>
-              <span>Preferred time and contact</span>
-            </li>
-          </ol>
-
-          <form id="estimatorForm" novalidate>
-            <!-- Step 1 -->
-            <div class="form-body step-pane" id="step1Pane">
-              <div class="field-group">
-                <span class="field-label" id="treatmentGroupLabel">Primary treatment interest</span>
-                <div class="radio-grid" role="radiogroup" aria-labelledby="treatmentGroupLabel">
-                  <label class="option-card">
-                    <input type="radio" name="treatment" value="implants" checked>
-                    <span class="option-face">
-                      <span class="option-title">Dental implants</span>
-                      <span class="option-meta">From $4,200 AUD</span>
-                    </span>
-                  </label>
-                  <label class="option-card">
-                    <input type="radio" name="treatment" value="veneers">
-                    <span class="option-face">
-                      <span class="option-title">Porcelain veneers</span>
-                      <span class="option-meta">From $1,650 AUD per tooth</span>
-                    </span>
-                  </label>
-                  <label class="option-card">
-                    <input type="radio" name="treatment" value="invisalign">
-                    <span class="option-face">
-                      <span class="option-title">Invisalign clear aligners</span>
-                      <span class="option-meta">From $5,800 AUD</span>
-                    </span>
-                  </label>
-                  <label class="option-card">
-                    <input type="radio" name="treatment" value="combined">
-                    <span class="option-face">
-                      <span class="option-title">Combined assessment</span>
-                      <span class="option-meta">Custom itemised plan</span>
-                    </span>
-                  </label>
+              <div class="live-preview-box" aria-live="polite">
+                <div class="preview-heading">Indicative fee preview</div>
+                <div class="preview-treatment" id="previewTreatmentName">Dental implants: Single tooth implant and crown</div>
+                <div class="preview-fee" id="previewPrice">From $4,200 AUD</div>
+                <div class="preview-rows">
+                  <div class="preview-row">
+                    <span>0% payment plan guide</span>
+                    <strong id="previewWeekly">From $81 per week (12 months)</strong>
+                  </div>
+                  <div class="preview-row">
+                    <span>Initial clinical assessment</span>
+                    <strong>$145 AUD (45 mins)</strong>
+                  </div>
+                  <div class="preview-row">
+                    <span>Rebate compatibility</span>
+                    <strong id="previewRebate">Major dental via HICAPS</strong>
+                  </div>
                 </div>
               </div>
 
-              <div class="field-group">
-                <label class="field-label" for="scopeSelect">Treatment scope</label>
-                <select class="select-input" id="scopeSelect" name="scope"></select>
-                <span class="field-helper">Updates the indicative AUD estimate on the left.</span>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="paymentSelect">Preferred funding option</label>
-                <select class="select-input" id="paymentSelect" name="payment">
-                  <option value="0% interest payment plan">0% interest payment plan</option>
-                  <option value="Upfront clinic payment">Upfront clinic payment</option>
-                  <option value="Private health fund HICAPS check">Private health fund HICAPS rebate check</option>
-                </select>
-              </div>
-
-              <div class="form-actions">
-                <span class="field-helper">Step 1 of 2: select treatment options</span>
-                <button class="btn btn-primary-accent" type="button" id="toStep2Btn">Continue to time selection</button>
+              <div class="demo-notice">
+                <strong>Demo static form notice:</strong> This interactive estimator runs locally in your browser to demonstrate agency PPC conversion architecture. No patient information is stored or transmitted.
               </div>
             </div>
 
-            <!-- Step 2 -->
-            <div class="form-body step-pane" id="step2Pane" hidden>
-              <div class="field-group">
-                <span class="field-label" id="dayGroupLabel">Preferred consultation day</span>
-                <div class="radio-grid-3" role="radiogroup" aria-labelledby="dayGroupLabel">
-                  <label class="option-card">
-                    <input type="radio" name="preferredDay" value="This week (Thu or Fri)" checked>
-                    <span class="option-face">
-                      <span class="option-title">This week</span>
-                      <span class="option-meta">Thu or Fri</span>
-                    </span>
-                  </label>
-                  <label class="option-card">
-                    <input type="radio" name="preferredDay" value="Next week (Mon to Fri)">
-                    <span class="option-face">
-                      <span class="option-title">Next week</span>
-                      <span class="option-meta">Mon to Fri</span>
-                    </span>
-                  </label>
-                  <label class="option-card">
-                    <input type="radio" name="preferredDay" value="Saturday morning">
-                    <span class="option-face">
-                      <span class="option-title">Saturday</span>
-                      <span class="option-meta">8:30 am to 1:00 pm</span>
-                    </span>
-                  </label>
+            <div class="estimator-card">
+              <ol class="step-header" aria-label="Estimator progress" style="list-style:none;">
+                <li class="step-tab is-active" id="tabStep1" aria-current="step">
+                  <span class="step-num">1</span>
+                  <span>Treatment selection</span>
+                </li>
+                <li class="step-tab" id="tabStep2">
+                  <span class="step-num">2</span>
+                  <span>Preferred time and contact</span>
+                </li>
+              </ol>
+
+              <form id="estimatorForm" novalidate>
+                <!-- Step 1 -->
+                <div class="form-body step-pane" id="step1Pane">
+                  <div class="field-group">
+                    <span class="field-label" id="treatmentGroupLabel">Primary treatment interest</span>
+                    <div class="radio-grid" role="radiogroup" aria-labelledby="treatmentGroupLabel">
+                      <label class="option-card">
+                        <input type="radio" name="treatment" value="implants" checked>
+                        <span class="option-face">
+                          <span class="option-title">Dental implants</span>
+                          <span class="option-meta">From $4,200 AUD</span>
+                        </span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="treatment" value="veneers">
+                        <span class="option-face">
+                          <span class="option-title">Porcelain veneers</span>
+                          <span class="option-meta">From $1,650 AUD per tooth</span>
+                        </span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="treatment" value="invisalign">
+                        <span class="option-face">
+                          <span class="option-title">Invisalign clear aligners</span>
+                          <span class="option-meta">From $5,800 AUD</span>
+                        </span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="treatment" value="combined">
+                        <span class="option-face">
+                          <span class="option-title">Combined assessment</span>
+                          <span class="option-meta">Custom itemised plan</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="scopeSelect">Treatment scope</label>
+                    <select class="select-input" id="scopeSelect" name="scope"></select>
+                    <span class="field-helper">Updates the indicative AUD estimate on the left.</span>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="paymentSelect">Preferred funding option</label>
+                    <select class="select-input" id="paymentSelect" name="payment">
+                      <option value="0% interest payment plan">0% interest payment plan</option>
+                      <option value="Upfront clinic payment">Upfront clinic payment</option>
+                      <option value="Private health fund HICAPS check">Private health fund HICAPS rebate check</option>
+                    </select>
+                  </div>
+
+                  <div class="form-actions">
+                    <span class="field-helper">Step 1 of 2: select treatment options</span>
+                    <button class="btn" type="button" id="toStep2Btn">Continue to time selection</button>
+                  </div>
+                </div>
+
+                <!-- Step 2 -->
+                <div class="form-body step-pane" id="step2Pane" hidden>
+                  <div class="field-group">
+                    <span class="field-label" id="dayGroupLabel">Preferred consultation day</span>
+                    <div class="radio-grid-3" role="radiogroup" aria-labelledby="dayGroupLabel">
+                      <label class="option-card">
+                        <input type="radio" name="preferredDay" value="This week (Thu or Fri)" checked>
+                        <span class="option-face">
+                          <span class="option-title">This week</span>
+                          <span class="option-meta">Thu or Fri</span>
+                        </span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="preferredDay" value="Next week (Mon to Fri)">
+                        <span class="option-face">
+                          <span class="option-title">Next week</span>
+                          <span class="option-meta">Mon to Fri</span>
+                        </span>
+                      </label>
+                      <label class="option-card">
+                        <input type="radio" name="preferredDay" value="Saturday morning">
+                        <span class="option-face">
+                          <span class="option-title">Saturday</span>
+                          <span class="option-meta">8:30 am to 1:00 pm</span>
+                        </span>
+                      </label>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="timeWindow">Preferred time window</label>
+                    <select class="select-input" id="timeWindow" name="timeWindow">
+                      <option value="Morning (8:00 am to 12:00 pm)">Morning (8:00 am to 12:00 pm)</option>
+                      <option value="Midday (12:00 pm to 3:00 pm)">Midday (12:00 pm to 3:00 pm)</option>
+                      <option value="Late afternoon (3:00 pm to 5:30 pm)">Late afternoon (3:00 pm to 5:30 pm)</option>
+                    </select>
+                  </div>
+
+                  <div class="two-col-inputs">
+                    <div class="field-group">
+                      <label class="field-label" for="patientName">Full name</label>
+                      <input class="text-input" id="patientName" name="patientName" type="text" autocomplete="name" placeholder="e.g. Sarah Mitchell" required>
+                      <span class="field-error" id="nameError">Please enter your name to generate the demo summary.</span>
+                    </div>
+
+                    <div class="field-group">
+                      <label class="field-label" for="patientContact">Australian mobile or email</label>
+                      <input class="text-input" id="patientContact" name="patientContact" type="text" placeholder="e.g. 0412 000 000 or email" required>
+                      <span class="field-error" id="contactError">Please enter a valid phone number or email address.</span>
+                    </div>
+                  </div>
+
+                  <div class="field-group">
+                    <label class="field-label" for="clinicalNote">Optional clinical note</label>
+                    <textarea class="textarea-input" id="clinicalNote" name="clinicalNote" placeholder="Share preferred tooth area, prior scans, or timing target"></textarea>
+                  </div>
+
+                  <div class="form-actions">
+                    <button class="btn btn-secondary" type="button" id="backToStep1Btn">Back to treatment</button>
+                    <button class="btn" type="submit" id="submitDemoBtn">Generate assessment summary</button>
+                  </div>
+                </div>
+              </form>
+
+              <!-- Instant Confirmation Summary -->
+              <div class="summary-box" id="summaryPane" hidden role="status" aria-live="polite">
+                <div class="summary-header">
+                  <h3>Demo assessment summary ready</h3>
+                  <p>Static demo confirmation only. In a live agency build, this payload connects directly to Cliniko, Dental4Windows, or a CRM webhook.</p>
+                </div>
+
+                <table class="summary-table">
+                  <tbody id="summaryTableBody"></tbody>
+                </table>
+
+                <div class="form-actions">
+                  <button class="btn btn-secondary" type="button" id="editSummaryBtn">Edit details</button>
+                  <button class="btn" type="button" id="resetDemoBtn">Start new estimate</button>
                 </div>
               </div>
-
-              <div class="field-group">
-                <label class="field-label" for="timeWindow">Preferred time window</label>
-                <select class="select-input" id="timeWindow" name="timeWindow">
-                  <option value="Morning (8:00 am to 12:00 pm)">Morning (8:00 am to 12:00 pm)</option>
-                  <option value="Midday (12:00 pm to 3:00 pm)">Midday (12:00 pm to 3:00 pm)</option>
-                  <option value="Late afternoon (3:00 pm to 5:30 pm)">Late afternoon (3:00 pm to 5:30 pm)</option>
-                </select>
-              </div>
-
-              <div class="two-col-inputs">
-                <div class="field-group">
-                  <label class="field-label" for="patientName">Full name</label>
-                  <input class="text-input" id="patientName" name="patientName" type="text" autocomplete="name" placeholder="e.g. Sarah Mitchell" required>
-                  <span class="field-error" id="nameError">Please enter your name to generate the demo summary.</span>
-                </div>
-
-                <div class="field-group">
-                  <label class="field-label" for="patientContact">Australian mobile or email</label>
-                  <input class="text-input" id="patientContact" name="patientContact" type="text" placeholder="e.g. 0412 000 000 or email" required>
-                  <span class="field-error" id="contactError">Please enter a valid phone number or email address.</span>
-                </div>
-              </div>
-
-              <div class="field-group">
-                <label class="field-label" for="clinicalNote">Optional clinical note</label>
-                <textarea class="textarea-input" id="clinicalNote" name="clinicalNote" placeholder="Share preferred tooth area, prior scans, or timing target"></textarea>
-              </div>
-
-              <div class="form-actions">
-                <button class="btn btn-secondary" type="button" id="backToStep1Btn">Back to treatment</button>
-                <button class="btn btn-primary-accent" type="submit" id="submitDemoBtn">Generate assessment summary</button>
-              </div>
-            </div>
-          </form>
-
-          <!-- Instant Confirmation Summary -->
-          <div class="summary-box" id="summaryPane" hidden role="status" aria-live="polite">
-            <div class="summary-header">
-              <h3>Demo assessment summary ready</h3>
-              <p>Static demo confirmation only. In a live agency build, this payload connects directly to Cliniko, Dental4Windows, or a CRM webhook.</p>
-            </div>
-
-            <table class="summary-table">
-              <tbody id="summaryTableBody"></tbody>
-            </table>
-
-            <div class="form-actions">
-              <button class="btn btn-secondary" type="button" id="editSummaryBtn">Edit details</button>
-              <button class="btn" type="button" id="resetDemoBtn">Start new estimate</button>
             </div>
           </div>
         </div>
@@ -1658,18 +1971,23 @@
     </section>
 
     <!-- 3-Column Patient Journey -->
-    <section class="section section-surface" id="journey">
+    <section class="section" id="journey">
       <div class="wrap">
         <div class="section-head">
-          <h2>Your clinical patient journey</h2>
+          <h2>Your clinical <span class="accent-blue">patient journey</span></h2>
           <p>A predictable three-stage process designed so you understand your clinical options and exact fees before committing to care.</p>
         </div>
 
         <div class="journey-grid">
           <article class="journey-step">
             <div>
-              <div class="journey-step-label">Stage 1</div>
-              <h3>3D diagnostic consultation</h3>
+              <div class="journey-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <circle cx="11" cy="11" r="7" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="16.5" y1="16.5" x2="21" y2="21" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/>
+                </svg>
+              </div>
+              <h3>Stage 1: 3D diagnostic consultation</h3>
               <p>Meet with your implant or cosmetic dentist in Sydney CBD for an oral health examination, digital iTero scan, and photographic review.</p>
             </div>
             <div class="journey-outcome">Outcome: clear clinical eligibility</div>
@@ -1677,8 +1995,15 @@
 
           <article class="journey-step">
             <div>
-              <div class="journey-step-label">Stage 2</div>
-              <h3>Visual simulation and fee plan</h3>
+              <div class="journey-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <rect x="4" y="3" width="16" height="18" rx="2" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="8" y1="8" x2="16" y2="8" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="8" y1="12" x2="16" y2="12" stroke="currentColor" stroke-width="1.8"/>
+                  <line x1="8" y1="16" x2="13" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                </svg>
+              </div>
+              <h3>Stage 2: Visual simulation and fee plan</h3>
               <p>Review your digital smile or implant simulation alongside a written ADA item-code schedule, HICAPS estimate, and 0% instalment breakdown.</p>
             </div>
             <div class="journey-outcome">Outcome: written fixed fee quote</div>
@@ -1686,8 +2011,12 @@
 
           <article class="journey-step">
             <div>
-              <div class="journey-step-label">Stage 3</div>
-              <h3>Staged treatment and review</h3>
+              <div class="journey-icon-wrap" aria-hidden="true">
+                <svg viewBox="0 0 24 24" fill="none">
+                  <path d="M5 12.5L9.5 17L19 7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </div>
+              <h3>Stage 3: Staged treatment and review</h3>
               <p>Complete your implant placement, ceramic veneers, or clear aligner progression with documented clinical reviews and post-care retainers.</p>
             </div>
             <div class="journey-outcome">Outcome: structured ongoing care</div>
@@ -1700,7 +2029,7 @@
     <section class="section" id="faq">
       <div class="wrap faq-layout">
         <div class="faq-aside">
-          <h2>Frequently asked questions</h2>
+          <h2>Frequently asked <span class="accent-blue">questions</span></h2>
           <p>Direct answers on consultation fees, Australian private health rebates, healing timelines, and interest-free payment structures.</p>
           <a class="btn" href="#estimator">Book assessment</a>
         </div>
@@ -1710,8 +2039,8 @@
             <summary>
               <span>What is included in the $145 AUD initial consultation?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8"/>
               </svg>
             </summary>
             <div class="faq-answer">
@@ -1723,8 +2052,8 @@
             <summary>
               <span>Can I claim private health fund rebates on the spot?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8"/>
               </svg>
             </summary>
             <div class="faq-answer">
@@ -1736,8 +2065,8 @@
             <summary>
               <span>How do 0% interest payment plans work?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8"/>
               </svg>
             </summary>
             <div class="faq-answer">
@@ -1749,8 +2078,8 @@
             <summary>
               <span>How long does a dental implant take from placement to crown?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8"/>
               </svg>
             </summary>
             <div class="faq-answer">
@@ -1762,8 +2091,8 @@
             <summary>
               <span>Do porcelain veneers require heavy filing of natural teeth?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8"/>
               </svg>
             </summary>
             <div class="faq-answer">
@@ -1775,8 +2104,8 @@
             <summary>
               <span>Can I combine Invisalign aligners with whitening or veneers?</span>
               <svg class="faq-toggle-icon" viewBox="0 0 20 20" fill="none" aria-hidden="true">
-                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.5"/>
-                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.5"/>
+                <line x1="10" y1="4" x2="10" y2="16" stroke="currentColor" stroke-width="1.8"/>
+                <line x1="4" y1="10" x2="16" y2="10" stroke="currentColor" stroke-width="1.8"/>
               </svg>
             </summary>
             <div class="faq-answer">
@@ -1787,17 +2116,20 @@
       </div>
     </section>
 
-    <!-- Clinic Details Band -->
-    <section class="clinic-band" aria-label="Clinic address and consultation hours">
-      <div class="wrap clinic-grid">
-        <div>
-          <h2>Sydney CBD clinic hours and appointment desk</h2>
-          <p>Conveniently positioned near Martin Place and Circular Quay stations with dedicated consultation blocks for local professionals and interstate referrals.</p>
-        </div>
-        <div class="clinic-details">
-          <div><strong>Address:</strong> <span>Level 8, 135 Macquarie Street, Sydney NSW 2000 (Demo address)</span></div>
-          <div><strong>Hours:</strong> <span>Mon to Fri, 8:00 am to 5:30 pm | Sat, 8:30 am to 1:00 pm</span></div>
-          <div><strong>Compliance note:</strong> <span>Surgical and cosmetic outcomes vary by patient. Seek a clinical diagnosis before care.</span></div>
+    <!-- Clinic Details Band (CareWell Bottom Card Banner) -->
+    <section class="clinic-section" aria-label="Clinic address and consultation hours">
+      <div class="wrap">
+        <div class="clinic-card">
+          <div>
+            <h2>Sydney CBD clinic hours and <span class="accent-blue">appointment desk</span></h2>
+            <p>Conveniently positioned near Martin Place and Circular Quay stations with dedicated consultation blocks for local professionals and interstate referrals.</p>
+            <a class="btn" href="#estimator">Book assessment</a>
+          </div>
+          <div class="clinic-details">
+            <div><strong>Address:</strong> <span>Level 8, 135 Macquarie Street, Sydney NSW 2000 (Demo address)</span></div>
+            <div><strong>Hours:</strong> <span>Mon to Fri, 8:00 am to 5:30 pm | Sat, 8:30 am to 1:00 pm</span></div>
+            <div><strong>Compliance note:</strong> <span>Surgical and cosmetic outcomes vary by patient. Seek a clinical diagnosis before care.</span></div>
+          </div>
         </div>
       </div>
     </section>
@@ -1805,7 +2137,7 @@
 
   <footer class="site-footer">
     <div class="wrap footer-inner">
-      <div class="footer-brand">Demo landing page built for agency white-label showcase — Ky Nguyen</div>
+      <div class="footer-brand">Demo landing page built for agency white-label showcase, Ky Nguyen</div>
       <div>Harbourview Dental and Implants is a demonstration concept for Australian dental PPC and SEO campaigns.</div>
     </div>
   </footer>
